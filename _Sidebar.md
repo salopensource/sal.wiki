@@ -4,8 +4,15 @@
 * [[Discussion Group]]
 * [[Up and running with Docker]]
 * [[Installing and using plugins]]
+* User Groups
+* Settings
 
-## Installation
+### Advanced usage
+* Brute force protection
+* LDAP integration
+* API
+
+### Installation
 * Docker
 * Ubuntu
 * Heroku?
