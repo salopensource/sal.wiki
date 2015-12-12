@@ -8,5 +8,10 @@ Sal is a highly customizable and extensible reporting solution for [Munki](https
 * Responsive design - looks great on screens large and small.
 * Access restrictions per Business Unit.
 * Can make use of both [Facter](https://puppetlabs.com/facter) and [osquery](https://osquery.io/) to provide deep insight into your fleet.
+* CSV export from any plugin.
 * Full API for integration with other tools.
 * Tested and used at scale (10,000+ machines).
+
+## Getting Help
+
+There is a [discussion group](https://groups.google.com/forum/#!forum/sal-discuss) and there is also the #sal room on the [MacAdmins Slack](http://macadmins.org) where you can get real time help.

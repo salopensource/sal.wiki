@@ -1,8 +1,6 @@
 ### Introduction
 * [Overview](Home)
-* [[Getting Started]]
-* [[Discussion Group]]
-* [[Up and running with Docker]]
+* [[Getting started]]
 * [[Installing and using plugins]]
 * User Groups
 * Settings
