@@ -9,6 +9,7 @@
 * Brute force protection
 * LDAP integration
 * API
+* [[Usage reporting]]
 
 ### Installation
 * Docker
