@@ -3,19 +3,19 @@
 * [[Getting started]]
 * [[Installing and using plugins]]
 * [[User Groups]]
-* Settings
+* [[Settings]]
 
 ### Advanced usage
-* Brute force protection
-* LDAP integration
-* API
+* [[Brute force protection]]
+* [[LDAP integration]]
+* [[API]]
 * [[Usage reporting]]
 
 ### Installation
-* Docker
-* Ubuntu
+* [[Docker]]
+* [[Ubuntu]]
 * Heroku?
 
 ### Extending Sal
-* Writing a simple plugin
-* osquery plugins
+* [[Writing a simple plugin]]
+* [[osquery plugins]]
