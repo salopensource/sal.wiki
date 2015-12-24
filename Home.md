@@ -14,4 +14,4 @@ Sal is a highly customizable and extensible reporting solution for [Munki](https
 
 ## Getting Help
 
-There is a [discussion group](https://groups.google.com/forum/#!forum/sal-discuss) and there is also the [#sal room](https://macadmins.slack.com/archives/sal) on the [MacAdmins Slack](http://macadmins.org) where you can get real time help.
+There is a [discussion group](https://groups.google.com/forum/#!forum/sal-discuss) and there is also the [#sal](https://macadmins.slack.com/archives/sal) channel on the [MacAdmins Slack](http://macadmins.org) group where you can get real time help.
