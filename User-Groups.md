@@ -19,10 +19,12 @@ Read/Write users are limited to the Business Units they are given access to. Rea
 Read Only users are limited to the Business Units they are given access to. Read Only users are only able to view the information. 
 
 ##Modifying Users Per Business Unit
-To add or remove a Read/Write or Read Only user to/from a Business Unit can only be done from the Dashboard interface. From the main dashboard:
+Read/Write and Read Only users need to be granted access to Business Units before they are able to access anything. This can only be done from the main dashboard. The process of adding a user and removing a user to a BU is the same. 
+
+Steps (from the dashboard):
 
 1. Select your Business Unit
 1. From the sidebar select "Tools"
 1. From "Tools" sub-menu select "Edit Business Unit"
 
-Here you will be able to check or deselect users from this Business Unit.
+Here you will be able to select or deselect users with a checkbox, which adds or removes access for each user for this Business Unit only.
