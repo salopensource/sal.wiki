@@ -2,7 +2,7 @@
 * [Overview](Home)
 * [[Getting started]]
 * [[Installing and using plugins]]
-* User Groups
+* [[User Groups]]
 * Settings
 
 ### Advanced usage
