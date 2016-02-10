@@ -16,6 +16,6 @@
 * [[Ubuntu]]
 * Heroku?
 
-### Extending Sal
-* [[Writing a simple plugin]]
-* [[osquery plugins]]
+### Writing plugins
+* [[Widgets]]
+* [[Reports]]
