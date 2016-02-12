@@ -15,6 +15,7 @@
 * [[Docker]]
 * [[Ubuntu]]
 * Heroku?
+* [[Developer Installation]]
 
 ### Writing plugins
 * [[Widgets]]
