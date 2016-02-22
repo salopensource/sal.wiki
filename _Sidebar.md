@@ -20,3 +20,4 @@
 ### Writing plugins
 * [[Widgets]]
 * [[Reports]]
+* [[Scripts in Plugins]]
