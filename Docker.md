@@ -70,14 +70,15 @@ It is not recommended to run unreleased versions in production, but images built
 
 While not specific to Sal, [these slides](http://grahamgilbert.com/images/posts/2015-11-12/ImagrLab.pdf) on using Docker give an overview of a testing workflow, and the tools can be installed quickly by running [`autopkg install DockerToolbox`](https://github.com/autopkg/homebysix-recipes/blob/master/Docker/DockerToolbox.install.recipe).
 
-### Upgrading Database
+## Upgrading Database
 
-With the "old" container running you need to do the following:
+With the database container you wish to upgrade running, do the following to display your container's IP Address:
 
 ```bash
 $ docker inspect postgres-sal | grep “IPAddress”
 ```
-You will see the container's ip
+
+Backup your current sal database with:
 ```bash
 $ sudo -u postgres psql -h ipaddress saldbname
 ALTER USER usersaldb WITH SUPERUSER;
@@ -89,7 +90,10 @@ $ docker rm postgres-sal
 $ docker stop sal
 $ docker rm sal
 ```
-Now You need to run a new container using the grahamgilbert/postgres image and then do the following:
+
+Run your updated grahamgilbert/postgres container: [[ Run your Database Container | Docker#database ]]!
+
+Now restore your database with:
 ```bash 
 $ docker inspect postgres-sal | grep “IPAddress”
 $ sudo -u postgres psql -h ipaddress saldbname
@@ -97,7 +101,8 @@ ALTER USER usersaldb WITH SUPERUSER;
 \q
 $ psql -h ipaddress -U usersaldb saldbname < sal-db-dump
 ```
-Now You have an upgraded postgres-sal container up and running.
-Finally You need to run a new Sal container linking to your upgraded postgres-sal container.
+You should have successfully upgraded your postgres-sal container.
+
+Lastly, remember to start your Sal container linking to your upgraded postgres-sal container: [[ Run your Sal container | Docker#running-sal ]].
 
 
