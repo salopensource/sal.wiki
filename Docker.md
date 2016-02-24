@@ -72,37 +72,44 @@ While not specific to Sal, [these slides](http://grahamgilbert.com/images/posts/
 
 ## Upgrading Database
 
-With the database container you wish to upgrade running, do the following to display your container's IP Address:
+With the database container you wish to upgrade running, do the following:
 
+Display your container's IP Address:
 ```bash
 $ docker inspect postgres-sal | grep “IPAddress”
 ```
 
+_Note:_ For the following commands replace $IPADRESS with your container's IP Address.
+
 Backup your current sal database with:
 ```bash
-$ sudo -u postgres psql -h ipaddress saldbname
+$ sudo -u postgres psql -h $IPADRESS saldbname
 ALTER USER usersaldb WITH SUPERUSER;
 \q
-$ psql -h ipaddress -U usersaldb saldbname > sal-db-dump
+$ psql -h $IPADRESS -U usersaldb saldbname > sal-db-dump
+```
+
+Pull the latest grahamgilbert/postgres container from Dockerhub and stop sal containers:
+```bash
 $ docker pull grahamgilbert/postgres
-$ docker stop postgres-sal
-$ docker rm postgres-sal
-$ docker stop sal
-$ docker rm sal
+$ docker stop postgres-sal sal
+$ docker rm postgres-sal sal
 ```
 
 Run your updated grahamgilbert/postgres container: [[ Run your Database Container | Docker#database ]]!
 
+_Note:_ Your postgres container could have a new IP Adress. Make changes if needed.
+
 Now restore your database with:
 ```bash 
 $ docker inspect postgres-sal | grep “IPAddress”
-$ sudo -u postgres psql -h ipaddress saldbname
+$ sudo -u postgres psql -h $IPADRESS saldbname
 ALTER USER usersaldb WITH SUPERUSER;
 \q
-$ psql -h ipaddress -U usersaldb saldbname < sal-db-dump
+$ psql -h $IPADRESS -U usersaldb saldbname < sal-db-dump
 ```
 You should have successfully upgraded your postgres-sal container.
 
-Lastly, remember to start your Sal container linking to your upgraded postgres-sal container: [[ Run your Sal container | Docker#running-sal ]].
+Lastly, remember to start your Sal container: [[ Run your Sal container | Docker#running-sal ]].
 
 
