@@ -98,7 +98,7 @@ $ docker rm postgres-sal sal
 
 Run your updated grahamgilbert/postgres container: [[ Run your Database Container | Docker#database ]]!
 
-_Note:_ Your postgres container could have a new IP Adress. Make changes if needed.
+_Note:_ Your postgres container could have a new IP Address. Make changes if needed.
 
 Now restore your database with:
 ```bash 
