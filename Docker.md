@@ -55,10 +55,10 @@ $ docker run -d --name="sal" \
   -e DB_NAME=sal \
   -e DB_USER=admin \
   -e DB_PASS=password \
-  macadmins/sal:latest
+  macadmins/sal:someversion
   ```
 
-Again, that pulls the latest stable release by default, located on the Docker Hub image registry. Substitute the tagged version number you'd find [here](https://hub.docker.com/r/macadmins/sal/builds/) for 'latest' above to be explicit about what exact version you're upgrading to. These docs may not always have the most current version of each image, but should reflect the last tested-stable tagged version.
+You should select the latest version number to install, located on the Docker Hub image registry. Substitute the tagged version number you'd find [here](https://hub.docker.com/r/macadmins/sal/builds/) for 'someversion' above to select what exact version you're upgrading to. These docs may not always have the most current version of each image, but should reflect the last tested-stable tagged version.
 
 ### Other options and plugins
 
@@ -101,7 +101,7 @@ Run your updated grahamgilbert/postgres container: [[ Run your Database Containe
 _Note:_ Your postgres container could have a new IP Address. Make changes if needed.
 
 Now restore your database with:
-```bash 
+```bash
 $ docker inspect postgres-sal | grep “IPAddress”
 $ sudo -u postgres psql -h $IPADRESS saldbname
 ALTER USER usersaldb WITH SUPERUSER;
@@ -111,5 +111,3 @@ $ psql -h $IPADRESS -U usersaldb saldbname < sal-db-dump
 You should have successfully upgraded your postgres-sal container.
 
 Lastly, remember to start your Sal container: [[ Run your Sal container | Docker#running-sal ]].
-
-
