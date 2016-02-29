@@ -6,7 +6,7 @@ Simply create a directory called ``scripts`` in the same directory and create yo
 
 # Saving your information
 
-You should save your information to ``/usr/local/sal/plugin_results.plist``. The plist should look like the below - it is the plugin author's responsibility to ensure the correct format is preserved by their script. The plugin's name should be stored in the ``plugin`` string, ``historical`` should be a boolean (or missing to default to False) and data shous be a dictionary containing keys and values to be stored - all of them should be a string. Anything that is sent that is not a string will be attempted to cast to a string or it will be discarded by the server.
+You should save your information to ``/usr/local/sal/plugin_results.plist``. The plist should look like the below - it is the plugin author's responsibility to ensure the correct format is preserved by their script. The plugin's name should be stored in the ``plugin`` string, ``historical`` should be a boolean (or missing to default to False) and data should be a dictionary containing keys and values to be stored - all of them should be a string. Anything that is sent that is not a string will be attempted to cast to a string or it will be discarded by the server.
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
