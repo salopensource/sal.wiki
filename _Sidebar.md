@@ -10,6 +10,7 @@
 * [[LDAP integration]]
 * [[API]]
 * [[Usage reporting]]
+* [[Search]]
 
 ### Installation
 * [[Docker]]
