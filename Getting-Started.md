@@ -16,7 +16,7 @@ $ docker run -d --name="postgres-sal" \
   -e DB_USER=admin \
   -e DB_PASS=password \
   --restart="always" \
-  grahamgilbert/postgres
+  grahamgilbert/postgres:9.4.5
 ```
 
 And now we need to set up Sal itself:
