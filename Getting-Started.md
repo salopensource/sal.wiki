@@ -31,7 +31,7 @@ $ docker run -d --name="sal" \
   -e DB_USER=admin \
   -e DB_PASS=password \
   --restart="always" \
-  macadmins/sal:2.3.1.1
+  macadmins/sal:2.5.0.621
 ```
 
 You will now be able to log into your brand new Sal installation with the username of ``admin`` and the password of ``pass``. If you need to get the IP address of your Docker virtual machine, run the following in your terminal:
