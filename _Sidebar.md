@@ -11,6 +11,7 @@
 * [[API]]
 * [[Usage reporting]]
 * [[Search]]
+* [[Troubleshooting]]
 
 ### Installation
 * [[Docker]]
