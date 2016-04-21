@@ -2,6 +2,14 @@ Many settings can be configured using the GUI by navigating to the 'person' menu
 
 By modifying ``sal/settings.py`` you can customise how plugins and data is displayed in Sal. If you are upgrading from a previous version of Sal, refer to this document to see how your ``settings.py`` file should be changed to take advantage of any new features. There are defaults set in ``sal/system_settings.py``, but they can be overridden if you choose.
 
+## Automatically adding users to a Business Unit
+
+In some situations, it may be desirable to automatically give all of your users access to all business units. To enable the feature, add the following to ``sal/settings.py``:
+
+``` python
+ADD_TO_ALL_BUSINESS_UNITS = True
+```
+
 ## Enabling brute force protection
 
 You can add the following to your ``sal/settings.py`` to enable brute force protection. Change ``BRUTE_LIMIT`` to the number of login attempts allowed before the account is locked, ``BRUTE_COOLOFF`` is the time after which any locked accounts will be unlocked. ``BRUTE_PROTECT`` **must** be set to ``True`` to enable the unlocking UI in the user management page.
