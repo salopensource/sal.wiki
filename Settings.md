@@ -2,6 +2,8 @@ Many settings can be configured using the GUI by navigating to the 'person' menu
 
 By modifying ``sal/settings.py`` you can customise how plugins and data is displayed in Sal. If you are upgrading from a previous version of Sal, refer to this document to see how your ``settings.py`` file should be changed to take advantage of any new features. There are defaults set in ``sal/system_settings.py``, but they can be overridden if you choose.
 
+The majority of settings are also exposed as environment variables for Docker. Add `DOCKER_SAL_` to the beginning of the setting name (for example, `e DOCKER_SAL_ADD_TO_ALL_BUSINESS_UNITS="true"`)
+
 ## Automatically adding users to a Business Unit
 
 In some situations, it may be desirable to automatically give all of your users access to all business units. To enable the feature, add the following to ``sal/settings.py``:
