@@ -363,7 +363,7 @@ SSLCryptoDevice builtin
 Finishing up
 ------------
 Finally, grant all permissions on the saluser directory so that apache can read and execute from the root of that directory
-```terminal
+```console
 # chmod -R 755 /srv/saluser
 # systemctl reload httpd
 ```
