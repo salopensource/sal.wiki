@@ -1,4 +1,4 @@
-# RHEL 7
+# Red Hat Enterprise Linux 7
 
 These instructions were written for RHEL 7.  In theory, this should also work fine for CentOS 7 as well.
 
