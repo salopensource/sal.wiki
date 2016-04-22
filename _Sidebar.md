@@ -16,6 +16,7 @@
 ### Installation
 * [[Docker]]
 * [[Ubuntu]]
+* [[Red Hat 7 (CentOS 7)]]
 * Heroku?
 * [[Developer Installation]]
 
