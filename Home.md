@@ -9,7 +9,7 @@ This wiki is a work in progress. The current production documentation can be fou
 * Totally customizable - widgets can be moved or removed completely without touching a line of code.
 * Responsive design - looks great on screens large and small.
 * Access restrictions per Business Unit.
-* Can make use of both [Facter](https://puppetlabs.com/facter) and [osquery](https://osquery.io/) to provide deep insight into your fleet.
+* Can make use of both [Facter](https://puppetlabs.com/facter) and other data sources to provide deep insight into your fleet.
 * CSV export from any plugin.
 * Full API for integration with other tools.
 * Tested and used at scale (10,000+ machines).
