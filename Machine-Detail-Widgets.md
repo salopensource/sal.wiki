@@ -1,4 +1,4 @@
-Machine detail plugins are little different from [[Widget]] style plugins. The only differences are:
+Machine detail plugins are little different from [[Widgets]]. The only differences are:
 
 * ``def plugin_type()`` should return ``machine_detail``
 * You will likely want to return different HTML in your templates to make your widget fit in with the rest of the page. An example taken from the built in security widget is below.
