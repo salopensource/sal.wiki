@@ -166,7 +166,7 @@ $ sudo apt-get install nginx
 And let's configure nginx.
 
 ``` bash
-sudo nano /etc/nginx/sites-available/sal.conf
+$ sudo nano /etc/nginx/sites-available/sal.conf
 ```
 
 And make it look like:
