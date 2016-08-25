@@ -63,8 +63,7 @@ class MunkiProfile(IPlugin):
 
         # Get the template, build the context object, return a rendered template, etc...
 
-    def get_plugin_results_unwrapped_demo_version(machines):
-        """This is the unwrapped, easier to read version of the get_plugin_results method."""
+    def get_plugin_results(machines):
         # Replace "MunkiProfile" in the dictionary access below to filter
         # for just the plugin in question.
         plugin_results = []
@@ -72,16 +71,6 @@ class MunkiProfile(IPlugin):
             for result in get_report(machine).get("Plugin_Results", []):
                 if result.get("plugin") == "MunkiProfile":
                     plugin_results.append(result["data"])
-
-        return plugin_results
-
-
-    def get_plugin_results(machines):
-        # Replace "MunkiProfile" in the dictionary access below to filter
-        # for just the plugin in question
-        plugin_results = [result["data"] for machine in machines
-                          for result in get_report(machine).get("Plugin_Results", [])
-                          if result.get("plugin") == "MunkiProfile"]
 
         return plugin_results
 
