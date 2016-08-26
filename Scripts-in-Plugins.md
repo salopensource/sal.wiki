@@ -34,54 +34,33 @@ The script should write out your information locally to ``/usr/local/sal/plugin_
 As previously mentioned, of the two types of data storage, the default is you want the most recent snapshot and discard anything older once safely updated. By marking your data as historical, it will be stored in the database until the retention limit configured in ``Settings`` is reached (by default 180 days).
 
 # Accessing Plugin Script Information from a Plugin
-Plugins are passed a queryset of `Machines` in the arguments to the `widget_content` method. The results of the plugin scripts are included in the report attribute of individual `Machines` as a plist string.
+Plugins are passed a queryset of `Machines` in the arguments to the `widget_content` method. Knowledge of Django's [queryset API](https://docs.djangoproject.com/en/1.10/ref/models/querysets) is necessary to have a full understanding of what is happening, however, the following examples demonstrate the approach to making use of a plugin's results.
 
-Within the `report`, a key for `Plugin_Results` should contain a list of plugin dicts, as per the above section. How these results should be counted or processed depends on the plugin.
-
-For example, from a plugin reporting on whether a configuration profile is used to configure Munki:
-
+The Sal [MunkiInfo plugin](https://github.com/salopensource/sal/blob/master/server/plugins/munkiinfo/munkiinfo.py) demonstrates a method for drilling down through the related fields of the Machine model to count the different possible values, as well as retrieve string values:
 ```
-# Only the process for getting the plugin results is shown...
-import plistlib
-from xml.parsers.expat import ExpatError
-# other imports ...
+class MunkiInfo(IPlugin):
 
-class MunkiProfile(IPlugin):
+    #...
 
     def widget_content(self, page, machines=None, theid=None):
-        # ...
-        results = get_plugin_results(machines)
-        # Do something with the results...
-        # In this example, the plugin data has a single key, "UsesProfile",
-        # which is either True or False. Most plugins probably have more than
-        # one data key.
-        values = [result["UsesProfile"] for result in results]
-        uses_profile = values.count(True)
-        does_not_use_profile = values.count(False)
-        unknown = machines.count() - (uses_profile + does_not_use_profile)
-        # Etc
-
-        # Get the template, build the context object, return a rendered template, etc...
-
-    def get_plugin_results(machines):
-        # Replace "MunkiProfile" in the dictionary access below to filter
-        # for just the plugin in question.
-        plugin_results = []
-        for machine in machines:
-            for result in get_report(machine).get("Plugin_Results", []):
-                if result.get("plugin") == "MunkiProfile":
-                    plugin_results.append(result["data"])
-
-        return plugin_results
-
-    def get_report(machine):
-        try:
-            report = plistlib.readPlistFromString(return machine.report.encode("utf-8"))
-        except ExpatError:
-            report = {}
-
-        return report
-
-    # ... more class methods
-
+        # HTTP only machines
+        http_only = machines.filter(
+            pluginscriptsubmission__plugin='MunkiInfo',           
+            pluginscriptsubmission__pluginscriptrow__pluginscript_name='SoftwareRepoURL', 
+            pluginscriptsubmission__pluginscriptrow__pluginscript_data__startswith='http://').count()
+        # HTTPS only machines
+        https_only = machines.filter(
+            pluginscriptsubmission__plugin='MunkiInfo',     
+            pluginscriptsubmission__pluginscriptrow__pluginscript_name='SoftwareRepoURL', 
+            pluginscriptsubmission__pluginscriptrow__pluginscript_data__startswith='https://').count()
+        # Distinct Repo URLs
+        repo_urls = machines.filter(
+            pluginscriptsubmission__plugin='MunkiInfo',
+            pluginscriptsubmission__pluginscriptrow__pluginscript_name='SoftwareRepoURL').annotate(
+                pluginscript_data=F(
+                   'pluginscriptsubmission__pluginscriptrow__pluginscript_data')
+                ).values(
+                    'pluginscript_data').annotate(count=Count('pluginscript_data')).order_by('pluginscript_data')
+    
+    #... further queries follow
 ```
