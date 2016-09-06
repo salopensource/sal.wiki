@@ -64,3 +64,13 @@ class MunkiInfo(IPlugin):
     
     #... further queries follow
 ```
+
+# Other field types
+
+Starting in Sal 3.0.0, when your data is submitted, Sal will attempt to save it in various native fields, so you can perform more efficient queries. These fields are:
+
+```
+pluginscript_data_string = models.TextField(blank=True, null=True, db_index=True)
+pluginscript_data_int = models.IntegerField(default=0)
+pluginscript_data_date = models.DateTimeField(blank=True, null=True)
+```
