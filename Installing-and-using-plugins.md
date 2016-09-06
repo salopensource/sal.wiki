@@ -35,4 +35,4 @@ Click on the 'person' icon in the toolbar and choose:
 * Settings
 * Plugins
 
-There are currently two forms of plugin: widgets, which appear on the dashboard screens and can be re-ordered, and reports which are full page.
+There are currently three forms of plugin: widgets, which appear on the dashboard screens and can be re-ordered, reports which are full page, and machine detail widgets - these show information about one machine on the machine detail page.
