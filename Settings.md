@@ -4,6 +4,14 @@ By modifying ``sal/settings.py`` you can customise how plugins and data is displ
 
 The majority of settings are also exposed as environment variables for Docker. Add `DOCKER_SAL_` to the beginning of the setting name (for example, `-e DOCKER_SAL_ADD_TO_ALL_BUSINESS_UNITS="true"`)
 
+## Basic Authentication on HTTP endpoints
+
+Sal exposes several endpoints - some of these may contain confidential information (particularly any custom scripts from plugins). By default, the client scripts will use the client's key for basic http authentication. If for some reason you wish to disable this (if you cannot upgrade your client scripts, for example), you should set this to `False`. By default this is `True`, and it is strongly recommended you leave this enabled.
+
+``` python
+BASIC_AUTH = True
+```
+
 ## Automatically adding users to a Business Unit
 
 In some situations, it may be desirable to automatically give all of your users access to all business units. To enable the feature, add the following to ``sal/settings.py``:
