@@ -4,6 +4,7 @@
 * [[Installing and using plugins]]
 * [[User Groups]]
 * [[Settings]]
+* [[Client configuration]]
 
 ### Advanced usage
 * [[Brute force protection]]
