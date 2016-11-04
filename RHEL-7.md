@@ -8,11 +8,20 @@ We're running Sal using the Gunicorn server, which is a server designed to run P
 
 Prerequisites
 -------------
-First, we install Python, PostgreSQL, OpenSSL, Git and Apache.  Log on to the server, switch to root and use `yum` to perform the installs:
+First, we bring everything up-to-date.  Log on to the server, switch to root and use `yum` to perform the installs:
 ```console
 $ sudo su - root
 # yum update
+```
+Then install Python, PostgreSQL, OpenSSL, Git and Apache.  Ensuring the 'apache' group exists beforehand.
+
+```
+# groupadd -o -g 48 -r apache
 # yum install python-pip python-devel postgresql-libs postgresql-devel postgresql-server postgresql-contrib libffi-devel git httpd-devel httpd openssl-devel mod_ssl
+```
+Ensure the apache group has the same GID as the apache user:
+```
+# test "$(id -ng apache)" != "apache" && groupdel apache && groupadd -o -g $(id -g apache) -r apache
 ```
 
 Configure PostgreSQL
@@ -79,6 +88,7 @@ Setup Python environment
 ------------------------
 Now, we'll setup the virtual environment for python to run.  First, we'll use pip to upgrade pip.
 ```console
+# easy_install pip
 # pip install --upgrade pip
 ```
 
@@ -168,6 +178,7 @@ $ python2.7 manage.py createsuperuser
 You can now log out of the sal_env virtual environment
 ```console
 $ deactivate
+$ exit
 ```
 
 Gunicorn
