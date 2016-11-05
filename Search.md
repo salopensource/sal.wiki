@@ -6,11 +6,11 @@ Sal has two methods of search - it has a basic search that will search across ba
 
 Sal features an advanced search capability, with support for complex chaining. These searches can also be saved for use by other members of your team.
 
-`screenshot of blank new search`
+![](https://github.com/salopensource/sal/raw/master/assets/New%20search.png)
 
 When you choose to start a new search, you are presented with the following screen: your first search group is created for you, and you should head over to add your first search row.
 
-`screenshot of search row`
+![](https://github.com/salopensource/sal/raw/master/assets/Search%20Row.png)
 
 Search rows are the basic unit of search in Sal - it is here you choose which field to search on, whether you want to find values greater than, less than, etc. If your search group contains more than one row, you will be also asked if the row should be and-ed or or-ed against the previous search row's results.
 
