@@ -74,6 +74,14 @@ HIDE_PLUGIN_FROM_MACHINE_GROUP = {
 }
 ```
 
+## IGNORE_FACTS
+
+These Facts will be discarded and will not be saved to the database. These are 'begins with' strings - this allows you to exclude whole structured Facts if you wish. For example, the following will exclude all of the child Facts (`mountpoints=>/`, `mountpoints=>/dev`, etc).
+
+```python
+IGNORE_FACTS = ['munki_managed_installs=>', 'installed_packages=>', 'certificates=>', 'mountpoints=>']
+```
+
 ## EXCLUDED_FACTS
 
 These Facts won't be displayed on the Machine Information page. This won't effect any plugins that rely on the Fact.
@@ -107,7 +115,7 @@ ADD_NEW_MACHINES = False
 
 ## DEFAULT_MACHINE_GROUP_KEY
 
-By default, all machine submissions must include a machine group key otherwise an error will occur. By defining this value to an existing machine group key then machines without a group key already defined in its preferences will be placed into this group. This can be used, for example, to determine which machines have not been setup properly with the correct machine group.
+By default, all machine submissions must include a machine group key otherwise an error will occur. By defining this value to an existing machine group key then machines without a group key already defined in its preferences will be placed into this group. This can be used, for example, to determine which machines have not been setup properly with the correct machine group. You should not use this when you have basic HTTP auth enabled, as clients will be unable to communicate with Sal if they do not have a key explicitly set.
 
 ```python
 DEFAULT_MACHINE_GROUP_KEY = 'x1eru38unri08badpo0ux4ahz043hapbyqyixdz482l047u9xe60nn6cux1sj0ad5bq7hwblyzjpmaqb17psygfwlfeo4x6hozb1jejaf1nee6paj68glducdt5575dz'
