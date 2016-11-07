@@ -16,7 +16,8 @@
 
 ### Installation
 * [[Docker]]
-* [[Ubuntu]]
+* [[Ubuntu 14]]
+* [[Ubuntu 16]]
 * [[RHEL 7]]
 * Heroku?
 * [[Developer Installation]]

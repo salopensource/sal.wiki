@@ -1,4 +1,4 @@
-These instructions were written for Ununtu 14.04.4 LTS, but should be able to be adapted for other versions. It is _stongly_ recommended that you look at using [[Docker]]. It is much simpler to install and maintain than installing to the bare OS.
+These instructions were written for Ununtu 14.04.4 LTS, but should be able to be adapted for other versions.
 
 ## The basics
 
