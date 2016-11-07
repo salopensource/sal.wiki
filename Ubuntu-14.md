@@ -219,3 +219,15 @@ Now to start the services:
 $ service gunicorn restart
 $ service nginx restart
 ```
+
+Finally, we need to set up the task in cron to perform the search maintenance. Assuming you haven't changed any paths, you can just use the script in `setup/search_maint.sh` - if you have, you will need to update the paths to reflect what you have changed them to.
+
+``` bash
+sudo contab -e
+```
+
+And add in:
+
+```
+*/5 * * * * sal_user /usr/local/sal_install/sal/setup/search_maint.sh > /dev/null 2>&1
+```
