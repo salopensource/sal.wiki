@@ -130,3 +130,15 @@ HISTORICAL_FACTS = [
     'memoryfree_mb',
 ]
 ```
+
+## SSH_ACCOUNT
+
+As of version 3.0.1, Sal includes a machine detail widget named "Remote Connection", which allows users to initiate a VNC or SSH connection to the machine being displayed. The open handler for SSH URLs (at least Safari and Chrome) automatically makes the connection with the username of the console user. VNC connections will prompt for both username and password.
+
+Setting SSH_ACCOUNT will add a username to all SSH and VNC URLs generated for machine detail pages for _all users_. The main use-case for this is organizations that use a generic account that is enabled for these remote connections.
+
+```python
+SSH_ACCOUNT = 'topSecretAdmin'
+```
+
+Leave this setting unset to use the console username. The primary use-case for this scenario is organizations with machines bound to a directory service, and remote administration enabled for the connecting users or groups in which they have membership.
