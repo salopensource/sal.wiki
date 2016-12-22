@@ -3,7 +3,7 @@ Sal has a basic REST API. You will need to create an API key before using it. Yo
 ## Machines
 
 ``` bash
-$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machines
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machines/
 ```
 
 Will retrieve all machines.
@@ -11,7 +11,7 @@ Will retrieve all machines.
 To retrieve a single machine:
 
 ``` bash
-$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machines/MACHINESERIALNUMBER
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machines/MACHINESERIALNUMBER/
 ```
 
 To create a machine, you will need to send a JSON object as the POST data. You can use any key that can be retrieved from the API *except*:
@@ -25,13 +25,17 @@ You **must** set machine_group to the ID of the Machine Group the computer is to
 
 You can delete a machine by sending a ``DELETE`` command with your request (please see [this guide](http://blogs.plexibus.com/2009/01/15/rest-esting-with-curl/) on using REST APIs if that doesn't make sense!)
 
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" -X DELETE http://sal/api/machines/MACHINESERIALNUMBER/
+```
+
 ## Facts
 
 You can retrieve all facts for a machine:
 
 
 ``` bash
-$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/facts/MACHINESERIALNUMBER
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/facts/MACHINESERIALNUMBER/
 ```
 
 ## Munki Conditions
@@ -39,13 +43,13 @@ $ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/ap
 To retrieve all Munki Conditions for a machine:
 
 ``` bash
-$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/conditions/MACHINESERIALNUMBER
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/conditions/MACHINESERIALNUMBER/
 ```
 
 ## Machine Groups
 
 ``` bash
-$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machine_groups
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machine_groups/
 ```
 
 Will retrieve all machine groups.
@@ -53,19 +57,27 @@ Will retrieve all machine groups.
 To retrieve a single machine group:
 
 ``` bash
-$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machine_groups/MACHINEGROUPID
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machine_groups/MACHINEGROUPID/
 ```
 
 To create a Machine Group, you will need to send a JSON object as the POST data. You can use any key that can be retrieved from the API.
 
 You **must** set business_unit to the ID of the Business Unit the Machine Group is to be placed into.
 
-You can delete a machine group by sending a ``DELETE`` command with your request.
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" --data '{"name":"CarneAsada","business_unit":12}' http://sal/api/machine_groups/
+```
+
+You can delete a machine group by sending a ``DELETE`` command with your request to the desired Machine Group's ID.
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" -X DELETE http://sal/api/machine_groups/42/
+```
 
 ## Business Units
 
 ``` bash
-$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/business_units
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/business_units/
 ```
 
 Will retrieve all Business Units.
@@ -73,9 +85,20 @@ Will retrieve all Business Units.
 To retrieve a single Business Unit:
 
 ``` bash
-$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/business_units/BUSINESSUNITID
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/business_units/BUSINESSUNITID/
 ```
 
-To create a Business Unit, you will need to send a JSON object as the POST data. You can use any key that can be retrieved from the API.
+To create a Business Unit, you will need to send a JSON object as the POST data.
 
-You can delete a Business Unit by sending a ``DELETE`` command with your request.
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" --data '{"name":"TacoConsumptionDivision"}' http://sal/api/business_units/
+```
+
+You can use any key that can be retrieved from the API.
+
+You can delete a Business Unit by sending a ``DELETE`` command with your request. Specify the ID of the Business Unit to delete in the URL.
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" -X DELETE http://sal/api/business_units/12/
+```
+
