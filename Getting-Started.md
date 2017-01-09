@@ -9,7 +9,7 @@ In the below commands, replace ``USERNAME`` with your username / home directory.
 First we need to set up the database:
 
 ```bash
-$ docker pull grahamgilbert/postgres
+$ docker pull grahamgilbert/postgres:9.4.5
 $ docker run -d --name="postgres-sal" \
   -v /Users/USERNAME/sal/db:/var/lib/postgresql/data \
   -e DB_NAME=sal \
@@ -31,14 +31,10 @@ $ docker run -d --name="sal" \
   -e DB_USER=admin \
   -e DB_PASS=password \
   --restart="always" \
-  macadmins/sal:2.6.4
+  macadmins/sal:3.0.1
 ```
 
-You will now be able to log into your brand new Sal installation with the username of ``admin`` and the password of ``pass``. If you need to get the IP address of your Docker virtual machine, run the following in your terminal:
-
-```bash
-$ docker-machine ip
-```
+You will now be able to log into your brand new Sal installation with the username of ``admin`` and the password of ``pass``. Sal will now be available at `localhost`.
 
 ## Client Configuration
 
