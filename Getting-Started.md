@@ -1,6 +1,6 @@
 # Getting Started with Sal
 
-The simplest way to get started with a demonstration setup is to use Docker and the [Docker Toolbox](https://www.docker.com/docker-toolbox). You only need to follow the [first part of the getting started guide](https://docs.docker.com/mac/step_one/) to get to a point where you can use Sal.
+The simplest way to get started with a demonstration setup is to use Docker and [Docker for Mac](https://docs.docker.com/docker-for-mac/). You only need to follow the [first part of the getting started guide](https://docs.docker.com/mac/step_one/) to get to a point where you can use Sal. __Note:__ For a production setup, it is recommended that you do not use macOS as your host OS. The following should be used for demonstration purposes only.
 
 ## Starting Sal
 
