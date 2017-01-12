@@ -95,12 +95,12 @@ EXCLUDED_FACTS = {
 }
 ```
 
-## EXCLUDED_CONDTIONS
+## EXCLUDED_CONDITIONS
 
 The same as ``EXCLUDED_FACTS``, but will hide Munki Conditions instead.
 
 ```python
-EXCLUDED_CONDTIONS = {
+EXCLUDED_CONDITIONS = {
     'ipv4_address',
 }
 ```
