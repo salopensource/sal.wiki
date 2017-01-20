@@ -57,7 +57,7 @@ At a minimum, you need to install the latest version of the [Sal Scripts](https:
 You also need to tell your client both where your server is, and which Machine Group it is part of (via it's key):
 
 ``` bash
-$ defaults write /Library/Preferences/com.github.salopensource.sal ServerURL http://sal.somewhere.com``
+$ defaults write /Library/Preferences/com.github.salopensource.sal ServerURL http://sal.somewhere.com
 
 $ defaults write /Library/Preferences/com.github.salopensource.sal key yourreallyreallyreallyreallylongkey
 ```
