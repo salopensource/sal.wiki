@@ -121,7 +121,7 @@ Now, we'll use git to download the latest release of Sal (please refer to the [r
 ```console
 $ git clone https://github.com/salopensource/sal.git
 $ cd sal
-$ git checkout tags/2.5.1.628
+$ git checkout tags/3.0.3
 ```
 
 Next, we need to install Sal's dependencies:
