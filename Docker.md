@@ -35,7 +35,7 @@ $ docker run -d --name="sal"\
   -e DB_NAME=sal \
   -e DB_USER=admin \
   -e DB_PASS=password \
-  macadmins/sal:2.7.0
+  macadmins/sal:3.0.3
   ```
 
 This will allow you to log in with the username `admin` and the password `pass` (which I suggest you change!).
