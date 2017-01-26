@@ -82,7 +82,7 @@ Now let's download the latest release of Sal (please refer to the [releases](htt
 ``` bash
 $ git clone https://github.com/salopensource/sal.git
 $ cd sal
-$ git checkout tags/2.4.0.555
+$ git checkout tags/3.0.3
 ```
 
 Install Sal's dependencies:
