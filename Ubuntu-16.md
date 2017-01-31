@@ -1,8 +1,8 @@
-These instructions were written for Ununtu 16.04 LTS, but should be able to be adapted for other versions.
+These instructions were written for Ubuntu 16.04 LTS, but they should be able to be adapted for other versions.
 
 ## The basics
 
-We are going to run Sal using the Gunicorn server - this is a server that is designed to run Python apps, and will sit behind your web server (nginx), and we are also going to set up the PostgreSQL database for Sal.
+We are going to run Sal using the Gunicorn server - this is a server that is designed to run Python apps, and will sit behind your web server (nginx). We are also going to set up the PostgreSQL database for Sal.
 
 First off, let's get Python and PostgreSQL installed.
 
@@ -20,7 +20,7 @@ $ sudo su - postgres
 $ psql
 ```
 
-Now we can create the database:
+Now we can create the database by typing:
 
 ``` bash
 CREATE DATABASE sal;
@@ -137,7 +137,9 @@ $ exit
 
 ## Gunicorn
 
-As mentioned previously, we're using Gunicorn to run the app behind a web server. In your favourite editor, open up `/etc/systemd/system/gunicorn.service`, and make it look like the below. You should change the number of workers to be the number of cores in your server + 1 (e.g. 3 workers for a 2 core server).
+As mentioned previously, we're using Gunicorn to run the app behind a web server. In your favourite editor, open up `/etc/systemd/system/gunicorn.service`, and make it look like the below. 
+
+You should change the number of workers to be the number of cores in your server + 1 (e.g. 3 workers for a 2 core server).
 
 ```
 [Unit]
@@ -163,7 +165,11 @@ sudo systemctl enable gunicorn
 
 ## The web server: nginx
 
-It is recommended that if you're setting up from scratch, you should use nginx. Only use Apache if you are integrating with an existing install. This config will only set you up to use HTTP. It is recommended you get set up with SSL though - [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority) has a great tutorial on that. This is assuming your server has the hostname ``sal.example.com``.
+It is recommended that if you're setting up from scratch, you should use nginx. Only use Apache if you are integrating with an existing install. This config will only set you up to use HTTP. 
+
+It is recommended you get set up with SSL though - [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-install-an-ssl-certificate-from-a-commercial-certificate-authority) has a great tutorial on that. 
+
+This is assuming your server has the hostname ``sal.example.com``.
 
 ``` bash
 $ sudo apt-get install nginx
@@ -248,3 +254,40 @@ And add in:
 ```
 */5 * * * * sal_user /usr/local/sal_install/sal/setup/search_maint.sh > /dev/null 2>&1
 ```
+
+
+## Updating Sal
+Updating to the latest version of Sal follows almost all of the parts under the 'Setting up Python' section.
+
+Start by elevating to root, and switching to the sal_user:
+
+``` 
+sudo -i
+su - sal_user
+```
+
+Change to the sal_install directory 
+
+``` bash
+cd /usr/local/sal_install/
+```
+
+Activate the sal_env
+
+```bash
+source sal_env/bin/activate
+```
+
+Ensure you are in the sal/ directory 
+
+```bash
+cd sal/
+```
+
+Run Git pull to get the latest code
+
+```bash
+git pull https://github.com/salopensource/sal.git
+```
+
+Refresh Sal in your browser and check that the version has changed.
