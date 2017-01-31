@@ -1,4 +1,4 @@
-These instructions were written for Ubuntu 16.04 LTS, but they should be able to be adapted for other versions.
+These instructions were written for Ubuntu 16.04 LTS, but they should be adaptable for other versions.
 
 ## The basics
 
