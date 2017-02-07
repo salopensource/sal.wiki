@@ -2,8 +2,6 @@
 
 Sal is a highly customizable and extensible reporting solution for [Munki](https://github.com/munki/munki).
 
-This wiki is a work in progress. The current production documentation can be found in the `docs` directory of the source code.
-
 ## Features
 
 * Totally customizable - widgets can be moved or removed completely without touching a line of code.
