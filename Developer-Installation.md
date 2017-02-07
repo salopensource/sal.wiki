@@ -40,7 +40,7 @@ First, satisfy a couple of requirements:
 1. Set up a virtual environment for Sal.
 	1. `cd <sal repository folder>`
 	2. `virtualenv sal_env`
-1. Activate the virtual environment: `source venv/bin/activate`  (For Bash shell)
+1. Activate the virtual environment: `source sal_env/bin/activate`  (For Bash shell)
 1. Install python package dependencies.
 	1. `pip install -r requirements.txt`
 	* If the the cryptography package fails because it was already installed on your system. Editing `<projectdir>/setup/requirements.txt` to remove the version number supplied with the cryptography package and re-running the pip install command.
