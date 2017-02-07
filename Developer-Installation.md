@@ -39,7 +39,7 @@ First, satisfy a couple of requirements:
 
 1. Set up a virtual environment for Sal.
 	1. `cd <sal repository folder>`
-	2. `virtualenv venv`
+	2. `virtualenv sal_env`
 1. Activate the virtual environment: `source venv/bin/activate`  (For Bash shell)
 1. Install python package dependencies.
 	1. `pip install -r requirements.txt`
