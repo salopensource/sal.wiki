@@ -13,6 +13,7 @@
 * [[Usage reporting]]
 * [[Search]]
 * [[Troubleshooting]]
+* [[SAML]]
 
 ### Installation
 * [[Docker]]
