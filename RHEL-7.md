@@ -17,7 +17,7 @@ Then install Python, PostgreSQL, OpenSSL, Git and Apache.  Ensuring the 'apache'
 
 ```
 # groupadd -o -g 48 -r apache
-# yum install python-pip python-devel postgresql-libs postgresql-devel postgresql-server postgresql-contrib libffi-devel git httpd-devel httpd openssl-devel mod_ssl
+# yum install python-devel postgresql-libs postgresql-devel postgresql-server postgresql-contrib libffi-devel git httpd-devel httpd openssl-devel mod_ssl
 ```
 Ensure the apache group has the same GID as the apache user:
 ```
@@ -108,6 +108,7 @@ This will add the `saluser` with with the home directory `/srv/saluser`.  We the
 Now, we log in as the saluser and to finish setting up the environment.
 ```console
 # su - saluser
+# cd ~
 ```
 
 Then, we log in and create the virtualenv and activate it:
