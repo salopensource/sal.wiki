@@ -254,8 +254,62 @@ And add in:
 ```
 */5 * * * * sal_user /usr/local/sal_install/sal/setup/search_maint.sh > /dev/null 2>&1
 ```
+## Nginx with SSL (Let's Encrypt)
 
+An example configuration file for Nginx with Letsencrypt could look something like this:
 
+Where sal.example.com is the FQDN (/website address) of your site.
+
+``` 
+
+server {
+  listen 80;
+  server_name _;
+
+  location / {
+    return 301 https://$server_name$request_uri;
+  }
+}
+
+server {
+  server_name _;
+
+  listen 443 ssl http2 default_server;
+  listen [::]:443 ssl http2 default_server;
+
+  ssl_certificate /etc/letsencrypt/live/sal.example.com/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/sal.example.com/privkey.pem;
+  
+  ssl_stapling on;
+  ssl_stapling_verify on;
+  ssl_trusted_certificate /etc/letsencrypt/live/sal.example.com/chain.pem;
+  resolver 8.8.8.8 8.8.4.4 valid=300s;
+  resolver_timeout 5s;
+
+  location /.well-known/acme-challenge {
+    root /var/www/letsencrypt;
+  }
+
+  location /static/ {
+      alias /usr/local/sal_install/sal/static/;
+  }
+
+  location / {
+      proxy_pass http://127.0.0.1:8000;
+      proxy_set_header X-Forwarded-Host $server_name;
+      proxy_set_header Host $http_host;
+      proxy_redirect off;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      add_header P3P 'CP="ALL DSP COR PSAa PSDa OUR NOR ONL UNI COM NAV"';
+      port_in_redirect off;
+      proxy_connect_timeout  300s;
+      proxy_send_timeout  600s;
+      proxy_read_timeout  600s;
+  }
+}
+
+```
 ## Updating Sal
 Updating to the latest version of Sal follows almost all of the parts under the 'Setting up Python' section.
 
