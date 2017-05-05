@@ -124,7 +124,7 @@ print(machine_memory)
 
 If all goes well you should see an output of something like below.
 ``` python
-u'16 GB'
+16 GB
 ```
 
 
