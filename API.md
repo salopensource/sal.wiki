@@ -101,4 +101,34 @@ You can delete a Business Unit by sending a ``DELETE`` command with your request
 ``` bash
 $ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" -X DELETE http://sal/api/business_units/12/
 ```
+### Python
+
+All of the examples above can easily be done in python using the [requests](http://docs.python-requests.org/en/master/) library. Visit their site for instructions on installation.
+
+Lets use an example of getting the amount of RAM for a particular machine.
+
+``` python
+import requests
+import json
+
+headers = {'privatekey': 'YOURPRIVATEKEY', 'publickey': 'YOURPUBLICKEY'}
+
+r = requests.get('http://sal/api/machines/MACHINESERIALNUMBER/', headers=headers)
+
+machine_info = r.json()
+
+machine_memory = machine_info['memory']
+
+print(machine_memory)
+```
+
+If all goes well you should see an output of something like below.
+``` python
+u'16 GB'
+```
+
+
+
+
+
 
