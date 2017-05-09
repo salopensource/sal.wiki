@@ -52,7 +52,7 @@ Go ahead and make a Business Unit and a Machine Group underneath it. You'll see 
 
 ### Client setup
 
-At a minimum, you need to install the latest version of the [Sal Scripts](https://github.com/salopensource/sal-scripts/releases). It is also highly recommended, but not required that you install either the standalone [Facter](https://downloads.puppetlabs.com/mac/facter-2.4.4.dmg), or the new (much faster) [all in one package](https://downloads.puppetlabs.com/mac) (choose the directory that matches your OS version) that contains both Puppet and Facter. Facter is an open source tool from Puppet Labs that provides lots of information (facts) about your fleet - you do not have to use Puppet to make use of it.
+At a minimum, you need to install the latest version of the [Sal Scripts](https://github.com/salopensource/sal-scripts/releases). It is also highly recommended, but not required that you install [the Puppet Agent all in one package](https://downloads.puppetlabs.com/mac) (choose the directory that matches your OS version) that contains both Puppet and Facter. Facter is an open source tool from Puppet Labs that provides lots of information (facts) about your fleet - you do not have to use Puppet to make use of it.
 
 You also need to tell your client both where your server is, and which Machine Group it is part of (via it's key):
 
@@ -69,7 +69,7 @@ You're all done - you can run Munki and you should see your client's info pourin
 
 ### Note on using the all in one Puppet Agent package without Puppet
 
-If you do not use Puppet and choose to install the new all in one package, you will most likely want to delete the launchdaemons that it installs (a postinstall script in Munki would be ideal):
+If you do not use Puppet, you will most likely want to delete the launchdaemons that it installs (a postinstall script in Munki would be ideal):
 
 ``` bash
 rm /Library/LaunchDaemons/com.puppetlabs.mcollective.plist
