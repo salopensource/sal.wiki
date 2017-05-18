@@ -1,0 +1,1 @@
+There's no documentation at this time, but check out https://github.com/macadmins/sal-ldap
