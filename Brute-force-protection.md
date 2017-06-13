@@ -1,4 +1,4 @@
-## Update:
+## Update
 As of Sal 3.1.1 Brute force has been removed. Please use SAML instead.
 
 
