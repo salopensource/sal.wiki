@@ -344,4 +344,12 @@ Run Git pull to get the latest code
 git pull https://github.com/salopensource/sal.git
 ```
 
+Migrate the database to enable new columns
+
+```
+cd /usr/local/sal_install/sal
+source ../sal_env/bin/activate
+python manage.py migrate
+```
+
 Refresh Sal in your browser and check that the version has changed.
