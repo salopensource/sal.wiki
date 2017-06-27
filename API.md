@@ -1,4 +1,14 @@
-Sal has a basic REST API. You will need to create an API key before using it. You should send your private key and public key as headers (``publickey`` and ``privatekey``).
+Sal has a REST API. You will need to create an API key before using it. You should send your private key and public key as headers (``publickey`` and ``privatekey``). Some actions can only be performed by API keys that have been marked as read / write in Sal.
+
+## General notes
+
+Sal's API will generally return a response similar to the following:
+
+``` json
+{"count":362,"next":"https://sal.example.com/api/conditions/?condition=machine_type&page=2","previous":null,"results":[...]}
+```
+
+Where `count` is the number of records the API is able to return, `next` is the URL you need to query to get the next batch, `previous` is the previous batch, and `results` is the actual data you have requested. The format of this will change depending on which API endpoint you call.
 
 ## Machines
 
@@ -38,12 +48,24 @@ You can retrieve all facts for a machine:
 $ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/facts/MACHINESERIALNUMBER/
 ```
 
+To retrieve all machines with a particular fact:
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/facts/?fact=FACTNAME
+```
+
 ## Munki Conditions
 
 To retrieve all Munki Conditions for a machine:
 
 ``` bash
 $ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/conditions/MACHINESERIALNUMBER/
+```
+
+To retrieve all machines with a particular condition:
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/conditions/?condition=CONDITIONNAME
 ```
 
 ## Machine Groups
@@ -101,8 +123,45 @@ You can delete a Business Unit by sending a ``DELETE`` command with your request
 ``` bash
 $ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" -X DELETE http://sal/api/business_units/12/
 ```
-### Python
 
+## External scripts
+
+To retrieve all external script entries:
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/plugin_script_submissions/
+```
+
+To retrieve one for a particular machine:
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/plugin_script_submissions/SERIALNUMBER/
+```
+
+To retrieve the rows for a certain machine:
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/plugin_script_rows/SERIALNUMBER/
+```
+
+
+## Search
+
+To perform a basic search via the API (same as using the search field):
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/search/?query=YOURQUERYHERE
+```
+
+To run a saved search (constructed in the GUI):
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/search/SEARCHID
+```
+
+Where `SEARCHID` is the unique ID of the search.
+
+## Python
 All of the examples above can easily be done in python using the [requests](http://docs.python-requests.org/en/master/) library. Visit their site for instructions on installation.
 
 Lets use an example of getting the amount of RAM for a particular machine.
@@ -117,7 +176,7 @@ r = requests.get('http://sal/api/machines/MACHINESERIALNUMBER/', headers=headers
 
 machine_info = r.json()
 
-machine_memory = machine_info['memory']
+machine_memory = machine_info['results']['memory']
 
 print(machine_memory)
 ```
@@ -126,9 +185,3 @@ If all goes well you should see an output of something like below.
 ``` python
 16 GB
 ```
-
-
-
-
-
-
