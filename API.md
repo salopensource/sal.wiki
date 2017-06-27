@@ -8,7 +8,7 @@ Sal's API will generally return a response similar to the following:
 {"count":362,"next":"https://sal.example.com/api/conditions/?condition=machine_type&page=2","previous":null,"results":[...]}
 ```
 
-Where `count` is the number of records the API is able to return, `next` is the URL you need to query to get the next batch, `previous` is the previous batch, and `results` is the actual data you have requested. The format of this will change depending on which API endpoint you call.
+Where `count` is the number of records the API is able to return, `next` is the URL you need to query to get the next batch, `previous` is the previous batch, and `results` is the actual data you have requested. The format of the `results` will change depending on which API endpoint you call.
 
 ## Machines
 
