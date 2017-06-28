@@ -2,6 +2,8 @@
 
 These instructions were written for RHEL 7.  In theory, this should also work fine for CentOS 7 as well, but has not been tested.
 
+This installation method is not recommended unless you have a particular use case. [Docker](https://github.com/salopensource/sal/wiki/Docker) is the most widely used installation method.
+
 The plan
 --------
 We're running Sal using the Gunicorn server, which is a server designed to run Python apps.  We will be using Apache as our web server, due to the official support from Red Hat in an enterprise environment.  We'll also setup PostgreSQL as the database for Sal.
