@@ -1,5 +1,7 @@
 These instructions were written for Ununtu 14.04.4 LTS, but should be able to be adapted for other versions.
 
+This installation method is not recommended unless you have a particular use case. [Docker](https://github.com/salopensource/sal/wiki/Docker) is the most widely used installation method. 
+
 ## The basics
 
 We are going to run Sal using the Gunicorn server - this is a server that is designed to run Python apps, and will sit behind your web server of choice (nginx or Apache if you're old school), and we are also going to set up the PostgreSQL database for Sal.
