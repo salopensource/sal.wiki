@@ -34,7 +34,7 @@ To create a machine, you will need to send a JSON object as the POST data. You c
 You **must** set machine_group to the ID of the Machine Group the computer is to be placed into.
 
 You can delete a machine by sending a ``DELETE`` command with your request (please see [this guide](http://blogs.plexibus.com/2009/01/15/rest-esting-with-curl/) on using REST APIs if that doesn't make sense!)
-
+in
 ``` bash
 $ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" -X DELETE http://sal/api/machines/MACHINESERIALNUMBER/
 ```
@@ -66,6 +66,20 @@ To retrieve all machines with a particular condition:
 
 ``` bash
 $ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/conditions/?condition=CONDITIONNAME
+```
+
+## Application Inventory
+
+To retrieve all Application Inventory items:
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/inventory/
+```
+
+To retrieve one machine's Application Inventory:
+
+``` bash
+$ curl -H "privatekey:YOURPRIVATEKEY" -H "publickey:YOURPUBLICKEY" http://sal/api/machines/MACHINESERIALNUMBER/inventory/
 ```
 
 ## Machine Groups
