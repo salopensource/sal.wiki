@@ -50,11 +50,11 @@ First, satisfy a couple of requirements:
 We need to set up the development configuration.
 
 1. Copy the `example_settings.py` file to be the active `settings.py` file: `cp sal/example_settings.py sal/settings.py`. This configures sqlite as our database.
-1. `settings.py` imports `system_settings.py`. Edit `settings.py` to override the following items as needed:
-	1. Edit the debug setting to `DEBUG = True` to enable debug mode.
+1. `settings.py` imports `system_settings.py`. Edit `settings.py` to override the following items as needed (look at their default definitions in `system_settings.py` -- put your modifications in `settings.py`):
+	1. Set `DEBUG = True` to enable debug mode.
 	1. Set ADMINS to an administrative name and email
 	1. Set TIME_ZONE to the appropriate timezone
-	1. Modify DISPLAY_NAME to what you want the header to be
+	1. Set DISPLAY_NAME to what you want the header to be
 	1. This is enough to get you going. See [[Settings]] for more options in detail.
 
 ## Database Config
