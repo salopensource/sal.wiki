@@ -28,4 +28,4 @@
 * [[Reports]]
 * [[Machine Detail Widgets]]
 * [[Scripts in Plugins]]
-* [[Additional processing of data in Pugins]]
+* [[Additional processing of data in Plugins]]
