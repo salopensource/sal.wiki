@@ -66,6 +66,18 @@ These Facts will be discarded and will not be saved to the database. These are '
 IGNORE_FACTS = ['munki_managed_installs=>', 'installed_packages=>', 'certificates=>', 'mountpoints=>']
 ```
 
+If you are using Salt or Chef, you may want to ignore additional facts, just in case a user in your organization is using Puppet/Facter.
+
+Salt
+```python
+IGNORE_FACTS = ['counters=>', 'grain=>counters=>']
+```
+
+Chef
+```python
+IGNORE_FACTS = ['counters=>', 'ohai=>counters=>']
+```
+
 ## EXCLUDED_FACTS
 
 These Facts won't be displayed on the Machine Information page. This won't effect any plugins that rely on the Fact.
