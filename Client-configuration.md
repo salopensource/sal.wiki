@@ -5,14 +5,17 @@ Sal's client scripts are configured using macOS' standard preferences system und
 * in `/Library/Preferences/com.github.salopensource.sal`
 The following options are available to set for the client side scripts.
 
-* `ServerURL`: The URL of your Sal server (required)
-* `key`: The machine group's key (required if you wish to use basic authentication)
-* `BasicAuth`: Whether to use basic authentication on your server. You should have a very good reason to disable this (Boolean, defaults to `true`)
-* `SyncScripts`: By default the Sal client will download the scripts it needs to run for your plugins from the server. See [External Scripts](#external-scripts) for more information. (Boolean, defaults to `true`)
-* `SkipFacts`: It is possible to not upload all the data produced by Facter. You may have facts that are duplicates of other information Sal collects, or you don't wish to upload them for security reasons. (Array)
-* `GetGrains`: Collect Salt grains and upload them to Sal. (Boolean, defaults to `false`)
-* `GetOhai`: Collect Ohai attributes and upload them to Sal. (Boolean, defaults to `false`)
-* `CACert`: Path to sal self-signed certificate. Curl on 10.13 requires this. (String)
+| Key                   | Type             | Notes                                   |
+| ----------------------|------------------|-----------------------------------------|
+| ServerURL             | String           | The URL of your Sal server (required)  |
+| key                   | String           | The machine group's key (required if you wish to use basic authentication)  |
+| BasicAuth             | Boolean           | Whether to use basic authentication on your server. You should have a very good reason to disable this (defaults to `true`) |
+| SyncScripts             | Boolean           | By default the Sal client will download the scripts it needs to run for your plugins from the server. See [External Scripts](#external-scripts) for more information. (defaults to `true`) |
+| SkipFacts             | Array           | It is possible to not upload all the data produced by Facter. You may have facts that are duplicates of other information Sal collects, or you don't wish to upload them for security reasons. |
+| GetGrains             | Boolean          | Collect Salt grains and upload them to Sal. (defaults to `false`) |
+| GetOhai               | Boolean          | Collect Ohai attributes and upload them to Sal. (defaults to `false`) |
+| CACert                | String           | Path to your sal certificate. Curl on 10.13 requires this for self-signed certificates or the request will fail. |
+
  
 
 ## External Scripts
