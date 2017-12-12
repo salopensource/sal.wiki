@@ -3,6 +3,7 @@ Sal's client scripts are configured using macOS' standard preferences system und
 * A profile
 * MCX (not recommended for operating systems greater than 10.7)
 * in `/Library/Preferences/com.github.salopensource.sal`
+
 The following options are available to set for the client side scripts.
 
 | Key                   | Type             | Notes                                   |
