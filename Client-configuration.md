@@ -14,7 +14,7 @@ The following options are available to set for the client side scripts.
 | SkipFacts             | Array           | It is possible to not upload all the data produced by Facter. You may have facts that are duplicates of other information Sal collects, or you don't wish to upload them for security reasons. |
 | GetGrains             | Boolean          | Collect Salt grains and upload them to Sal. (defaults to `false`) |
 | GetOhai               | Boolean          | Collect Ohai attributes and upload them to Sal. (defaults to `false`) |
-| CACert                | String           | Path to your sal certificate. Curl on 10.13 requires this for self-signed certificates or the request will fail. |
+| CACert                | String           | Path to your sal certificate. Curl on 10.13 requires this for self-signed certificates or uploading the report data will fail. |
 
  
 
