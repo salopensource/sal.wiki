@@ -58,6 +58,22 @@ HIDE_PLUGIN_FROM_MACHINE_GROUP = {
 }
 ```
 
+## SEARCH_FACTS
+
+As of Sal 3.2.8, you can add a list of Facter Facts to include in the basic search (the input box on every page). This is an exact match for the Fact name.
+
+```python
+SEARCH_FACTS = ['company_info=>email']
+```
+
+## SEARCH_CONDITIONS
+
+As of Sal 3.2.8, you can add a list of Munki conditions to include in the basic search (the input box on every page). This is an exact match for the Condition name.
+
+```python
+SEARCH_CONDTIONS = ['machine_type']
+```
+
 ## IGNORE_FACTS
 
 These Facts will be discarded and will not be saved to the database. These are 'begins with' strings - this allows you to exclude whole structured Facts if you wish. For example, the following will exclude all of the child Facts (`mountpoints=>/`, `mountpoints=>/dev`, etc).
