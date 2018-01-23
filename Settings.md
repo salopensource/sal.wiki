@@ -155,6 +155,14 @@ SSH_ACCOUNT = 'topSecretAdmin'
 
 Leave this setting unset to use the console username. The primary use-case for this scenario is organizations with machines bound to a directory service, and remote administration enabled for the connecting users or groups in which they have membership.
 
+## ROOT_CA
+
+This is a root CA that will be used to verify requests to other services (such as your Crypt server for the Crypt Status plugin
+
+```python
+ROOT_CA = '/some/path/to/your/root.ca'
+```
+
 ## INACTIVE_UNDEPLOYED
 
 This is the number of days that a machine hasn't checked in for when it is considered inactive (deployed=False). This means that it will no longer show up in widgets. This value must be an integer greater than 0.
