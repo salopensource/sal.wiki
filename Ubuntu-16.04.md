@@ -346,6 +346,12 @@ Run Git pull to get the latest code
 git pull https://github.com/salopensource/sal.git
 ```
 
+Make sure you have the right pip dependencies
+
+``` bash
+$ pip install -r requirements.txt
+```
+
 Migrate the database to enable new columns
 
 ```
