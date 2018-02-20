@@ -1,8 +1,10 @@
-Many settings can be configured using the GUI by navigating to the 'person' menu at the top right of the Sal window and choosing settings. However, there are some settings that require editing a configuration file.
+Many settings can be configured using the GUI by navigating to the 'person' menu at the top right of the Sal window and choosing settings. However, there are some settings that require editing a configuration file or adding settings to the database.
 
 By modifying ``sal/settings.py`` you can customise how plugins and data is displayed in Sal. If you are upgrading from a previous version of Sal, refer to this document to see how your ``settings.py`` file should be changed to take advantage of any new features. There are defaults set in ``sal/system_settings.py``, but they can be overridden if you choose.
 
 The majority of settings are also exposed as environment variables for Docker. Add `DOCKER_SAL_` to the beginning of the setting name (for example, `-e DOCKER_SAL_ADD_TO_ALL_BUSINESS_UNITS="true"`)
+
+Some settings are configured as rows in the `SalSettings` table in the database. See the section below for more information.
 
 ## Basic Authentication on HTTP endpoints
 
@@ -143,18 +145,6 @@ HISTORICAL_FACTS = [
 ]
 ```
 
-## SSH_ACCOUNT
-
-As of version 3.0.1, Sal includes a machine detail widget named "Remote Connection", which allows users to initiate a VNC or SSH connection to the machine being displayed. The open handler for SSH URLs (at least Safari and Chrome) automatically makes the connection with the username of the console user. VNC connections will prompt for both username and password.
-
-Setting SSH_ACCOUNT will add a username to all SSH and VNC URLs generated for machine detail pages for _all users_. The main use-case for this is organizations that use a generic account that is enabled for these remote connections.
-
-```python
-SSH_ACCOUNT = 'topSecretAdmin'
-```
-
-Leave this setting unset to use the console username. The primary use-case for this scenario is organizations with machines bound to a directory service, and remote administration enabled for the connecting users or groups in which they have membership.
-
 ## ROOT_CA
 
 This is a root CA that will be used to verify requests to other services (such as your Crypt server for the Crypt Status plugin
@@ -179,3 +169,37 @@ If a machine is 'undeployed' and checks in again, setting this to true will mark
 ```python
 DEPLOYED_ON_CHECKIN = False
 ```
+
+# Database Settings
+Some settings use rows in the Sal database's `SalSettings` table to store their values. To easily access and edit these settings, login to Sal using an account with Global Admin privileges, and then click on the "person" menu in the upper righthand corner of the interface. Select the "Admin Site" menu item. Locate the "Server" section, and click on the "Sal settings" item to see the preconfigured settings. From here you can edit settings.
+
+## Automatic setting management
+Please note: Certain settings are expected to exist and have default values. These settings, if deleted, will be re-added with default values. However, if the settings are set to different values than the defaults, they will of course be left alone.
+
+## inventory_exclusion_pattern
+The Inventory feature of Sal allows you to specify a regular expression, via this setting, which will exclude application bundles which match from displaying in the web interface.
+
+The regular expression dialect in use is the python standard library regex module's implementation.
+
+## filter_proxied_virtualization_apps
+This setting determines whether to remove apps registered with macOS in the inventory from virtual machines hosted by Parallels or VMWare. These virtualization tools create proxied inventory entries for all apps in each of the extant VMs. For example, all apps in a Windows VM now show up in the Mac's inventory.
+
+By default, Sal filters these out (default setting: `true`)
+
+To disable this feature, use `false` or `no`.
+
+## datatable_page_length
+Most of Sal's views which list *things* are displayed with a DataTable. This setting sets the initial number of records to display in any of these tables.
+
+Please note: DataTables include a user-specified records dropdown which will override this setting.
+
+## crypt_url
+Enter a complete URL to your Crypt server as the value for this setting, and the CryptStatus machine detail plugin will include a button that goes either to that machine's info page on Crypt, or Crypt's list view for non-escrowed machines.
+
+## ssh_account
+
+As of version 3.0.1, Sal includes a machine detail widget named "Remote Connection", which allows users to initiate a VNC or SSH connection to the machine being displayed. The open handler for SSH URLs (at least Safari and Chrome) automatically makes the connection with the username of the console user. VNC connections will prompt for both username and password.
+
+Setting ssh_account will add a username to all SSH and VNC URLs generated for machine detail pages for _all users_. The main use-case for this is organizations that use a generic account that is enabled for these remote connections.
+
+Leave this setting unset to use the console username. The primary use-case for this scenario is organizations with machines bound to a directory service, and remote administration enabled for the connecting users or groups in which they have membership.
