@@ -31,6 +31,20 @@ Website = http://grahamgilbert.com
 
 ## The python module
 
+### Plugin execution flow
+For normal use, plugins are found by Sal using the `sal.plugin.PluginManager`. Sal calls the `widget_content` method on the plugin, which in turn calls:
+- `get_queryset`
+- `get_context`
+- `get_template`
+
+Each of these methods is a potential override point to customize behavior. however, in most cases (e.g. all of the builtin plugins), overriding _just_ the `get_context` method is sufficient. Please see the source for details on the other methods.
+
+Next, Sal renders the plugin's template with the context data, returned from the previously mentioned methods: `return template.render(context)`.
+
+`Widget` and `ReportPlugin` plugins may also present machine list links. In this case, Sal's `machine_list` view will find the plugin by name, and then use the request URL parameters to call the plugin's `filter_machines` method, which ultimately calls your overridden `filter` method.
+
+There are lots of minor details to this process, all of which you can learn about by reading the source.
+
 ### Setup
 Most of the work in preprocessing data for plugins is handled by the `Widget`, `ReportPlugin`, and `DetailPlugin` classes, so creating a plugin is primarily about boilerplate class setup and customization for just those features which make the plugin unique.
 
@@ -96,15 +110,34 @@ To make your life easier, the first thing the `get_context` method should do is 
 context = self.super_get_context(queryset, **kwargs)
 ```
 
-The `context` in this case is a python dictionary that will be passed to the plugin's template. Django uses data from the context to populate any templatetags in the template file, to dynamically generate the output.
+The `context` in this case is a python dictionary that will be passed to the plugin's template. Django uses data from the context to populate any templatetags in the template file, to dynamically generate the output. The `super_get_context` method doesn't do much; it just adds the `group_type`, `group_id`, and the `plugin` instance itself, into your `context`. Trust me, you want this.
 
 Finally, ensure your `get_context()` method ends by returning the `context` dict. It's in the name!
+
+```
+def get_context(self, queryset, **kwargs):
+    context = self.super_get_context(queryset, **kwargs)
+
+    # Plugin processing goes here...
+
+    return context
+```
+
+Now you can begin processing the `queryset` passed into the plugin. Your goal is to build a data structure of output values that you add to the `context` variable for later display in the plugin's template.
 
 #### `filter`
 If you are writing a `Widget` or a `ReportPlugin` and you expect to have different clickable regions in your output chart, or links, you will also need to override the `filter(machines, title)` method. This definition can be copied in as below too, to speed up plugin setup.
 
+The parameters to `filter` are `machines`, which is a Django `Queryset` of the `Machine` model, pre-filtered for Business Unit, Machine Group, etc (dependent on context of course) and deployment status (default is to remove undeployed machines).
+
+`data` is a string, and can be anything you want. Your plugin's template should use this data value in constructing the URL for the link to the Sal `machine_list` view.
+
+For an easy to follow example of this mechanism, take a look at the source for the Munki Version plugin. A more advanced example is the Encryption plugin.
+
+Sal expects the `filter` method to return a tuple of the filtered `machines`, and any title you may want the `machine_list` view to have (for example "Machines with version 0.44.07 of Dwarf Fortress").
+
 #### Next
-After all of this boilerplate, you can begin writing the actual plugin code. Here is the encryption plugin, showing just the boilerplate elements.
+Here is an example of all of the boilerplate, set up for the Encryption plugin. Once you have this all set up, you can begin writing the actual plugin code.
 
 ```
 # other imports...
@@ -128,61 +161,38 @@ class Encryption(sal.plugin.Widget):
         return machines, title
 ```
 
+So now what? If you are new to Django, you may want to read some of the documentation https://docs.djangoproject.com/en/2.0/, and especially https://docs.djangoproject.com/en/2.0/ref/models/querysets/
 
-## The templates
+You can certainly take a look at the builtin plugins to see how they accomplish things.
 
-It is easiest to use two templates: one for the front page and another for the 'id' pages - the business unit and machine group pages. They are HTML (using [bootstrap](http://getbootstrap.com) for the layout).
+At any point, it helps to be able to experiment. A couple of ideas for how to go about doing this; but you will need a development server to do this on ([[Developer Installation]]).
+- Add `import pdb; pdb.set_trace()` in your plugin and enable it on your testing server. Then, whenever that line is hit during plugin execution, you will be dropped into the python debugger. This is similar enough to the python interpreter that it should be pretty easy to grasp quickly. Google "python debugger" for any one of a number of great tutorials. Once execution pauses, you can experiment with database queries, processing, etc, all with the actual data your plugin has received, at the point you specified it stop.
+- Similar, you can run the Django `manage.py` subcommand `shell` to get into a python interpreter set up to work with Sal. You still have to import things. So you will probably do `$ ./manage.py shell` followed by `from server.models import *` to get all of the main Sal database models (especially `Machine`). You can then fool around with those at your leisure.
 
-Apart from displaying your desired data, you should note the URLs that are called for showing the machine list. For the front page you are calling ``machine_list_front`` and passing it the name of your plugin (or simply ``plugin`` if you passed in the name from your plugin), and any data you want ``filter_machines`` to use.
+## Template Concepts
+It may help to familiarze yourself with Django's templating system. The docs start here: https://docs.djangoproject.com/en/2.0/intro/tutorial03/
 
-``` plugins/traffic_lights_front.html
-<div class="panel panel-default panel-traffic-light">
-    <div class="panel-heading">
-        {{ title }}
-    </div>
-    <!-- /.panel-heading -->
-    <div class="panel-body">
-        <a href="{% url 'machine_list_front' plugin 'ok' %}" class="btn btn-success">
-            <span class="bigger"> {{ ok_count }} </span>
-            <br /> {{ ok_label }}
-        </a>
+If you are already familiar with Jinja2 or some other templating system, you're in luck!
 
-        <a href="{% url 'machine_list_front' plugin 'warning' %}" class="btn btn-warning">
-            <span class="bigger"> {{ warning_count }} </span>
-            <br /> {{ warning_label }}
-        </a>
+In brief, Sal's templates are html files that are used for the actual output in a web browser. Any time you see curly braces (e.g. `{{ hostname }}` or `{% if os_family != 'Darwin' %}`, that's a templatetag, a place where Django will replace data from your plugin's `context` in the template's html. You can do pretty involved things using for loops and other tags, so please examine the builtin plugins and Django's documentation for more ideas.
 
-        <a href="{% url 'machine_list_front' plugin 'alert' %}" class="btn btn-danger">
-            <span class="bigger"> {{ alert_count }} </span>
-            <br /> {{ alert_label }}
-        </a>
-    </div>
-</div>
+### Template use
+By default, without specifying a template path, Sal will look for a template in your plugin's templates folder, with the same name as the python module and a `.html` extension. If possible, it's best to use a single template file, unless the complexity of doing so results in heinously ugly and convoluted conditional template code.
+
+If multiple template files are needed, you will need to override the `get_template` method of the plugin, which is parameterized with the `group_type` and `group_id` values to allow you to conditionally select a template.
+
+### Template Style
+Sal uses Bootstrap for its CSS framework. [bootstrap](http://getbootstrap.com). Take a look at the builtin plugins' templates to get an idea of how to use Bootstrap to style your plugin.
+
+Sal includes [MorrisJS](http://morrisjs.github.io/morris.js/) in all templates for easy charting. You can of course use any charting library of your choosing by making sure to add any `<script>` includes for that library in your template file.
+
+Other default Javascript includes are [jQuery](https://jquery.com), [metisMenu](http://mm.onokumus.com/index.html), and [DataTables](https://datatables.net).
+
+### Machine List Links
+To have your plugin include links to the Sal `machine_list` view (a DataTable of client machine), construct a URL using the `url` templatetag:
+
+```
+ <a href="{% url 'machine_list' plugin 'ok' group_type group_id %}">
 ```
 
-For any other page you are passing the same information to ``machine_list_id``, along with what type of page we're displaying (``business_unit`` or ``machine_group``) and that item's unique ID.
-
-``` plugins/traffic_lights_id.html
-<div class="panel panel-default">
-    <div class="panel-heading">
-        {{ title }}
-    </div>
-    <!-- /.panel-heading -->
-    <div class="panel-body">
-        <a href="{% url 'machine_list_id' plugin 'ok' page theid %}" class="btn btn-success">
-            <span class="bigger"> {{ ok_count }} </span>
-            <br /> {{ ok_label }}
-        </a>
-
-        <a href="{% url 'machine_list_id' plugin 'warning' page theid %}" class="btn btn-warning">
-            <span class="bigger"> {{ warning_count }} </span>
-            <br /> {{ warning_label }}
-        </a>
-
-        <a href="{% url 'machine_list_id' plugin 'alert' page theid %}" class="btn btn-danger">
-            <span class="bigger"> {{ alert_count }} </span>
-            <br /> {{ alert_label }}
-        </a>
-    </div>
-</div>
-```
+If you have used the `super_get_context` method to create your context object, the `plugin, `group_type`, and `group_id` values will already be present in the `context`.
