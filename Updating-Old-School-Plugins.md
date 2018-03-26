@@ -3,6 +3,8 @@ Things change... It's not you, it's me.
 
 Plugins have evolved, and you may need to update your plugin code. No doubt, the log file is barking at you constantly about plugins in-need of updating? Familiarize yourself with the new-school plugin documentation and then follow the steps below to update old plugins.
 
+When in doubt, consult the builtin plugins' source, which have all been updated.
+
 1. `import sal.plugin`
   1. (Do not `from sal.plugin import <anything>`, as this will cause yapsy to have issues.
 2. Replace plugin's base class from `IPlugin` to `sal.plugin.Widget`, `sal.plugin.DetailPlugin`, or `sal.plugin.ReportPlugin`.
