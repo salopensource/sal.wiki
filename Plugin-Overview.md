@@ -12,7 +12,7 @@ The main dashboard page, the business unit dashboard, and the machine group dash
 
 'Machine detail plugins' are displayed on the machine detail page only. Machine detail plugins display data about a single machine, and are also flowed into the layout, below all of the standard machine detail page elements.
 
-'Reports' are plugins that are displayed by themselves on a full page. Reports are useful for displaying more complex data, or groups of related data, since there is a lot more space. Reports process and display data for whichever viewing context they were linked from, either all computers, or for a specific business unit or machine group.
+'Reports' are plugins that are displayed by themselves on a full page. Reports are useful for displaying more complex data, or groups of related data, since there is a lot more space. Reports process and display data for whichever viewing context they were linked from, either all computers, or for a specific business unit or machine group. Reports, like Widgets, may also link to filtered lists of machines based on the report's data.
 
 ## Plugin Scripts
 Plugins may include any number of executable script files. During a client machine's Munki run, the sal-scripts preflight will determine which plugins are active on the server. Scripts are then downloaded to the client machine for execution during the postflight stage of the Munki run. Plugin scripts then stash their output, and the postflight script submits them to Sal, where they get added to a plugin results table in the database.
