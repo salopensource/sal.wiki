@@ -12,8 +12,7 @@ Plugins have evolved, and you may need to update your plugin code. No doubt, the
   1. Set the plugin classes' `description = 'whatever'`
   2. Regular and machine detail plugins have a default width of 4; reports are 12. There's no need to specify widget_width unless you want to change this.
 6. Remove the `plugin_type` method. It's no longer used (the plugin's `class` can tell Sal this information).
-7. Rename the `widget_content` method to `get_context`, and change the parameters. The signature should now look like this:
-  - `def get_context(self, queryset, **kwargs):`
+7. Rename the `widget_content` method to `get_context`, and change the parameters. The signature should now look like this: `def get_context(self, queryset, **kwargs):`
 8. Rename all uses of the previous parameter `machines` to `queryset` in the (now) `get_context` method.
 9. Start a context dictionary by calling `context = self.super_get_context(queryset, **kwargs)`. This puts the plugin, `group_type`, and `group_id` key/value pairs into the context for you.
 10. Make `get_context` return the context dictionary, not a rendered template.
