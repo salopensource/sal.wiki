@@ -25,6 +25,7 @@
 
 ### Writing plugins
 * [[Plugin Overview]]
+* [[Plugin Development]]
 * [[Widgets]]
 * [[Reports]]
 * [[Machine Detail Widgets]]
