@@ -24,8 +24,11 @@
 * [[Developer Installation]]
 
 ### Writing plugins
-* [[Plugin Overview]]
-* [[Plugin Development]]
+* [[Plugin Concepts]]
+* [[Plugin Development Overview]]
+* [[Plugin Python Module]]
+* [[Plugin Templates]]
+* [[Plugin Scripts]]
 * [[Widgets]]
 * [[Reports]]
 * [[Machine Detail Widgets]]
