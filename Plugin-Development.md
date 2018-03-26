@@ -170,7 +170,7 @@ At any point, it helps to be able to experiment. A couple of ideas for how to go
 - Similar, you can run the Django `manage.py` subcommand `shell` to get into a python interpreter set up to work with Sal. You still have to import things. So you will probably do `$ ./manage.py shell` followed by `from server.models import *` to get all of the main Sal database models (especially `Machine`). You can then fool around with those at your leisure.
 
 ## Template Concepts
-It may help to familiarze yourself with Django's templating system. The docs start here: https://docs.djangoproject.com/en/2.0/intro/tutorial03/
+It may help to familiarize yourself with Django's templating system. The docs start here: https://docs.djangoproject.com/en/2.0/intro/tutorial03/
 
 If you are already familiar with Jinja2 or some other templating system, you're in luck!
 
