@@ -30,5 +30,12 @@ Website = http://grahamgilbert.com
 ```
 
 ## The python module
+Each plugin can have a single python module with a single plugin class definition, named as per the above yapsy-file's `Module` value.
 
+Check out the [[Plugin Python Module]] page for more details.
 
+## Plugin Template(s)
+Each plugin should have a `templates` directory, with one (or more) Django template files contained within. Please see the [[Plugin Templates]] page for details.
+
+## Plugin Scripts
+Plugins may include any number of scripts to be run on client machines. These can be in any language that the client can run, and should be marked executable. Please see the [[Plugin Scripts]] page for detail.s
