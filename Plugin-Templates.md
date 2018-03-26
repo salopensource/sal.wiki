@@ -24,4 +24,4 @@ To have your plugin include links to the Sal `machine_list` view (a DataTable of
  <a href="{% url 'machine_list' plugin 'ok' group_type group_id %}">
 ```
 
-If you have used the `super_get_context` method to create your context object, the `plugin, `group_type`, and `group_id` values will already be present in the `context`.
+If you have used the `super_get_context` method to create your context object, the `plugin`, `group_type`, and `group_id` values will already be present in the `context`.
