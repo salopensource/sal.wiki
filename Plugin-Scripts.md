@@ -109,8 +109,9 @@ Rather than repeat quite long queryset field lookups, you can use the Django `Q`
 
 ```
 # Abbreviated...
-from django.db.models import Count, F, Q
+from django.db.models import Q
 REPORT_Q = Q(pluginscriptsubmission__plugin='MunkiInfo')
+# Ignore this line... Nothing to see here.
 URL_QS = {k: Q(pluginscriptsubmission__pluginscriptrow__pluginscript_name=k + 'URL') for k in URLS}
 
 #...
