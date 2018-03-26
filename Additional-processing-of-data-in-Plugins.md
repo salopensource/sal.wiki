@@ -1,8 +1,18 @@
-In addition to running scripts on the client from Plugins, you can perform additional processing on the server. You will need to handle the writing of the data back to the database yourself. For example, in your plugin.py:
+In addition to running plugin scripts on the client, you can perform additional processing on the server. 
+
+To do so, you should implement the `checkin_processor` method of your plugin's class. You will need to handle the writing of the data back to the database yourself.
+
+For example, in your plugin.py:
 
 ``` python
 # ...Other imports here
+
+import sal.plugin
 from server.models import *
+
+class MyPlugin(sal.plugin.Widget):
+
+    # ...
 
 def checkin_processor(self, machine, report_data):
     # ...Do something with the report_data
@@ -17,3 +27,5 @@ def checkin_processor(self, machine, report_data):
 
     plugin_row.save()
 ```
+
+For what it's worth, none of the builtin plugins need to use this mechanism.
