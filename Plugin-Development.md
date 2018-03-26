@@ -75,7 +75,7 @@ Sal `Plugin`s have several metadata attributes which you can either set, or acce
 All `Plugin` subclasses define a `get_context(queryset, **kwargs)` method. Additionally, `Widget` and `Report` may present links to a list of machines which match some subelement of the plugin's data. For example, the Encryption plugin links for seeing a list of all encrypted machines, all unencrypted machines, and all machines which have an unknown encryption status. This is accomplished by overriding the `filter(machines, data)` method.
 
 #### The `get_context` method
-The main job of plugins is encapsulated in this method. You override it by copying the signature from the base class:
+The main work done by plugins is encapsulated in this method. The "context" is a python dictionary of data you want the plugin to use when rendering its template. You override it by copying the signature from the base class:
 
 ```
 def get_context(self, queryset, **kwargs):
@@ -100,8 +100,10 @@ The `context` in this case is a python dictionary that will be passed to the plu
 
 Finally, ensure your `get_context()` method ends by returning the `context` dict. It's in the name!
 
+#### `filter`
 If you are writing a `Widget` or a `ReportPlugin` and you expect to have different clickable regions in your output chart, or links, you will also need to override the `filter(machines, title)` method. This definition can be copied in as below too, to speed up plugin setup.
 
+#### Next
 After all of this boilerplate, you can begin writing the actual plugin code. Here is the encryption plugin, showing just the boilerplate elements.
 
 ```
