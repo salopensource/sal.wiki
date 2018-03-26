@@ -24,6 +24,7 @@
 * [[Developer Installation]]
 
 ### Writing plugins
+* [[Plugin Overview]]
 * [[Widgets]]
 * [[Reports]]
 * [[Machine Detail Widgets]]
