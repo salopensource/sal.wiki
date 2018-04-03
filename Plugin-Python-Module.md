@@ -21,7 +21,7 @@ Sal plugins should import `sal.plugin`. This module is what gives the plugin acc
 import sal.plugin
 ```
 
-Each plugin module should specify *one* class; a subclass of one of Sal's plugin base classes. As discussed on the [[Plugin Overview]], there are three kinds of plugins: Widgets, Reports, and Machine Detail Plugins. These types are represented by three classes in the `sal.plugin` module:
+Each plugin module should specify *one* class; a subclass of one of Sal's plugin base classes. As discussed on the [[Plugin Concepts]], there are three kinds of plugins: Widgets, Reports, and Machine Detail Plugins. These types are represented by three classes in the `sal.plugin` module:
 
 | Type | Base Class |
 | ---- | ----------: |
