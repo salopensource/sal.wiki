@@ -4,7 +4,7 @@ For normal use, plugins are found by Sal using the `sal.plugin.PluginManager`. S
 - `get_context`
 - `get_template`
 
-Each of these methods is a potential override point to customize behavior. however, in most cases (e.g. all of the builtin plugins), overriding _just_ the `get_context` method is sufficient. Please see the source for details on the other methods.
+Each of these methods is a potential override point to customize behavior. However, in most cases (e.g. all of the builtin plugins), overriding _just_ the `get_context` method is sufficient. Please see the source for details on the other methods.
 
 Next, Sal renders the plugin's template with the context data, returned from the previously mentioned methods: `return template.render(context)`.
 
@@ -68,7 +68,7 @@ The `**kwargs` argument is a bit of Python black magic that collects any keyword
 
 | Key | Value |
 | --- | ----- |
-| `group_type` | `'all', 'business_unit', 'machine_group', 'machine' |
+| `group_type` | `'all'`, `'business_unit'`, `'machine_group'`, `'machine'` |
 | `group_id` | `int` ID for this group's database record, or `0` for `'all'`. |
 
 To make your life easier, the first thing the `get_context` method should do is call the base class' `super_get_context` method. (Again, we do it this way due to how Yapsy finds and instantiates plugins; we cannot use the `super` function like you would think.
