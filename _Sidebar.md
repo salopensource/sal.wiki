@@ -9,6 +9,7 @@
 ### Advanced usage
 * [[Brute force protection]]
 * [[LDAP integration]]
+* [[ActiveDirectory integration]]
 * [[API]]
 * [[Usage reporting]]
 * [[Search]]
