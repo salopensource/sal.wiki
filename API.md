@@ -12,6 +12,8 @@ Sal's API will generally return a response similar to the following:
 
 Where `count` is the number of records the API is able to return, `next` is the URL you need to query to get the next batch, `previous` is the previous batch, and `results` is the actual data you have requested. The format of the `results` will change depending on which API endpoint you call.
 
+Below is the legacy v1 API which will be removed in a future version of Sal. It is suggested you use the v2 API.
+
 ## Machines
 
 ``` bash
