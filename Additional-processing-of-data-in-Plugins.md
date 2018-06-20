@@ -36,5 +36,5 @@ See [plugin.py](https://github.com/salopensource/sal/blob/master/sal/plugin.py) 
 
 | name        | args |description     |
 | ------------- |:-------------:| :-------------:|
-| checkin_processor     | machine (string), profiles_list (dict) | handles data passed through the /checkin route |
-| profiles_processor      |  machine (string), report_data (dict)    | handles data passed through the /profiles route |
+| checkin_processor     | machine (string), report_data (dict) | handles data passed through the /checkin route |
+| profiles_processor      |  machine (string), profiles_list (dict)    | handles data passed through the /profiles route |
