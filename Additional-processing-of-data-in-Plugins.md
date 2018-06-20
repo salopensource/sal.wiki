@@ -29,3 +29,12 @@ def checkin_processor(self, machine, report_data):
 ```
 
 For what it's worth, none of the builtin plugins need to use this mechanism.
+
+### Processor Reference
+
+See [plugin.py](https://github.com/salopensource/sal/blob/master/sal/plugin.py) for all current methods
+
+| name        | args |description     |
+| ------------- |:-------------:| :-------------:|
+| checkin_processor     | machine (string), profiles_list (dict) | handles data passed through the /checkin route |
+| profiles_processor      |  machine (string), report_data (dict)    | handles data passed through the /profiles route |
