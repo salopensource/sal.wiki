@@ -299,6 +299,7 @@ server {
   location / {
       proxy_pass http://127.0.0.1:8000;
       proxy_set_header X-Forwarded-Host $server_name;
+      proxy_set_header X-Forwarded-Proto https;
       proxy_set_header Host $http_host;
       proxy_redirect off;
       proxy_set_header X-Real-IP $remote_addr;
