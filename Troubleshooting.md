@@ -17,3 +17,7 @@ This will cause any application error to throw up a detailled error (which will 
 ## Update Sal
 
 You may be running a version with a known bug - install the latest version of both Sal and the Sal Scripts.
+
+## Docker: Check Logs in /tmp
+
+Supervisord writes logs for salmain (gunicorn), nginx, the searchmaint job & itself to /tmp. Check these logs if the debug output does not contain the root cause exception, or for nginx errors.
