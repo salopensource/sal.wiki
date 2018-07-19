@@ -9,14 +9,13 @@ In the below commands, replace ``USERNAME`` with your username / home directory.
 First we need to set up the database:
 
 ```bash
-$ docker pull grahamgilbert/postgres:9.4.5
 $ docker run -d --name="postgres-sal" \
   -v /Users/USERNAME/sal/db:/var/lib/postgresql/data \
   -e DB_NAME=sal \
   -e DB_USER=admin \
   -e DB_PASS=password \
   --restart="always" \
-  grahamgilbert/postgres:9.4.5
+  grahamgilbert/postgres:latest
 ```
 
 And now we need to set up Sal itself:
@@ -31,7 +30,7 @@ $ docker run -d --name="sal" \
   -e DB_USER=admin \
   -e DB_PASS=password \
   --restart="always" \
-  macadmins/sal:3.0.3
+  macadmins/sal:latest
 ```
 
 You will now be able to log into your brand new Sal installation with the username of ``admin`` and the password of ``pass``. Sal will now be available at `localhost`.
