@@ -46,7 +46,7 @@ If you want to link to an RDS database, you simply put the variables in the dock
 ``` bash
 docker run -d --name="sal" \
 -p 80:8000 \
--e ADMIN_PASS=pass\
+-e ADMIN_PASS=pass \
 -e DB_HOST=yourname.id.us-east-1.rds.amazonaws.com \
 -e DB_PORT=5432 \
 -e DB_PASS=password \
