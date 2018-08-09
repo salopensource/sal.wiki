@@ -40,6 +40,21 @@ $ docker run -d --name="sal"\
 
 This will allow you to log in with the username `admin` and the password `pass` (which I suggest you change!).
 
+### RDS Database
+If you want to link to an RDS database, you simply put the variables in the docker run. RDS by default uses 5432.
+
+``` bash
+docker run -d --name="sal" \
+-p 80:8000 \
+-e ADMIN_PASS=pass\
+-e DB_HOST=yourname.id.us-east-1.rds.amazonaws.com \
+-e DB_PORT=5432 \
+-e DB_PASS=password \
+-e DB_NAME=sal \
+-e DB_USER=admin \
+--restart="always" macadmins/sal:3.0.3
+```
+
 ### Upgrading
 
 Upgrading using Docker is simple:
