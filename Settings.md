@@ -203,3 +203,7 @@ As of version 3.0.1, Sal includes a machine detail widget named "Remote Connecti
 Setting ssh_account will add a username to all SSH and VNC URLs generated for machine detail pages for _all users_. The main use-case for this is organizations that use a generic account that is enabled for these remote connections.
 
 Leave this setting unset to use the console username. The primary use-case for this scenario is organizations with machines bound to a directory service, and remote administration enabled for the connecting users or groups in which they have membership.
+
+## normalize_chromeos_versions
+
+Introduced in 3.4.0. Will remove the device specific part of Chrome OS' version string. E.g `70.0.3538.7` becomes `70.0.3538`.
