@@ -206,4 +206,4 @@ Leave this setting unset to use the console username. The primary use-case for t
 
 ## normalize_chromeos_versions
 
-Introduced in 3.4.0. Will remove the device specific part of Chrome OS' version string. E.g `70.0.3538.7` becomes `70.0.3538`.
+Introduced in 3.9.10. Will remove the device specific part of Chrome OS' version string. E.g `70.0.3538.7` becomes `70.0.3538`.
