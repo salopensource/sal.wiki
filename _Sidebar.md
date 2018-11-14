@@ -22,7 +22,6 @@
 * [[Ubuntu 16.04]]
 * [[RHEL 7]]
 * Heroku?
-* [[Developer Installation]]
 
 ### Writing plugins
 * [[Plugin Concepts]]
@@ -35,4 +34,5 @@
 
 ### Developing Sal
 * [[Overview]]
+* [[Developer Installation]]
 * [[Release Process]]
