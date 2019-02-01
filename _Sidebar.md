@@ -35,4 +35,5 @@
 ### Developing Sal
 * [[Overview]]
 * [[Developer Installation]]
+* [[Checkin and checkin modules]]
 * [[Release Process]]
