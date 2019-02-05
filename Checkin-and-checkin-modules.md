@@ -57,7 +57,7 @@ The checkin process roughly follows this workflow:
 		],
 		'update_history': [  # Records to add to the Update Histories: pending, results of installs/removals, Apple or 3rd party
 			{
-				'update_type': 'str',  # (One of 'third_part', 'apple'),
+				'update_type': 'str',  # (One of 'third_party', 'apple'),
 				'name': 'str',
 				'version': 'str',
 				'date': '2019-02-01T13:00:00Z',  # UTC date time as str
