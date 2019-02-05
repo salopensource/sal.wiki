@@ -84,8 +84,10 @@ The checkin process roughly follows this workflow:
 		}
 	},
 	'apple software update': {
-		'catalog': 'str',
-		'last_check': '2019-02-01T13:00:00Z',  # UTC datetime as str
+		'facts': {
+			'catalog': 'str',
+			'last_check': '2019-02-01T13:00:00Z',  # UTC datetime as str
+		},
 		'managed_items': {  # Apple SUS updates that have been installed
 			'[item name]': {
 				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
