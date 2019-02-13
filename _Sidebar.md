@@ -12,6 +12,7 @@
 * [[Active Directory integration]]
 * [[API]]
 * [[Usage reporting]]
+* [[Maintenance]]
 * [[Search]]
 * [[Troubleshooting]]
 * [[SAML]]
