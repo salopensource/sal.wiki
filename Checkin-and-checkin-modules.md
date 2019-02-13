@@ -9,8 +9,8 @@ The checkin process roughly follows this workflow:
 1. Some period of time elapses and a checkin is initiated by some means. On Mac, this is normally a Munki run.
 2. Client should sync any plugin scripts missing or out of date on the client. On Mac, the Sal preflight handles this.
 3. Client builds a submission
-	1. Client adds machine info to the submission. The only truly required data is the serial number. On Mac, this, and subsequent steps, are handled by the sal-postflight / sal-submit scripts.
-	2. Client executes any number of helper modules to add additional submission information. On Mac, this includes the builtin Apple Software Update, Munki, and Sal modules, and then any optional modules desired (for example, Salt, Puppet, Chef).
+	1. Client adds machine info to the submission. The only truly required data is the serial number and the machine group key. On Mac, this, and subsequent steps, are handled by the sal-postflight / sal-submit scripts.
+	2. Client executes any number of helper modules to add additional submission information. On Mac, this includes the builtin machine, Apple Software Update, Munki, and Sal modules, and then any optional modules desired (for example, Salt, Puppet, Chef).
 	3. Client runs the plugin scripts and adds their output to the submission. On Mac, this is handled by the sal-submit script.
 	4. Client submits its checkin.
 4. On Mac, the client may additionally send some information, depending on whether it's new or not. Other platforms may do this with supporting server code if desired.:
@@ -24,6 +24,9 @@ The checkin process roughly follows this workflow:
 ```
 {
 	'machine': {
+		'facts': {
+			'checkin_module_version': str
+		},
 		'serial': 'str',
 		'hostname': 'str',
 		'console_user': 'str',
@@ -40,19 +43,19 @@ The checkin process roughly follows this workflow:
 		'memory_kb': int
 	},
 	'sal': {
+		'facts': {
+			'checkin_module_version': str
+		},
 		'key': 'str',
 		'sal_version': 'str',
-		'broken_client': bool
 	},
 	'munki': {
 		'munki_version': 'str',
 		'manifest': 'str',
-		'errors': [
-			'str',
-			...
-		],
-		'warnings': [
-			'str',
+		'messages': [
+			{
+				"message": 'str',
+				"message_type": 'str',  # (Something like "error", "warning"
 			...
 		],
 		'update_history': [  # Records to add to the Update Histories: pending, results of installs/removals, Apple or 3rd party
@@ -68,6 +71,7 @@ The checkin process roughly follows this workflow:
 		],
 		'facts': {  # Munki conditions, machine info
 			'fact name': 'fact data',
+			'checkin_module_version': 'str'
 			...
 		}
 		'managed_items': {  # ManagedInstalls, ManagedUninstalls
@@ -85,6 +89,7 @@ The checkin process roughly follows this workflow:
 	},
 	'apple software update': {
 		'facts': {
+			'checkin_module_version': 'str',
 			'catalog': 'str',
 			'last_check': '2019-02-01T13:00:00Z',  # UTC datetime as str
 		},
@@ -151,7 +156,7 @@ The Apple Software Update section is handled by the corresponding module, and in
 The plugin results section is where plugin scripts should append their results. These results are then added to Sal `PluginScriptSubmission` and `PluginScriptRow` models. The sal-scripts include a utility function for safely updating this list and should be used.
 
 ## Custom Management Sources
-All other keys present in the submission will be considered as a source of some kind of management, and processed into the `ManagementSource`, `ManagedItem`, and `Fact` models.
+All other keys present in the submission will be considered as a source of some kind of management, and processed into the `ManagementSource`, `ManagedItem`, `Message`, and `Fact` models.
 
 The `ManagementSource` name is determined from the key.
 
@@ -169,7 +174,7 @@ The 'managed_items' section is a dictionary, where each item should have a uniqu
 | data | dict | Any other data you want to include. | None | Yes |
 
 ### Dates in Managed Items
-Dates should be submitted as a UTC datetime as a str (json has no date type). Any format handled by the dateutil.parser.parse() function will work, but recommended is the typical serialization style from Apple plists of YYYY-MM-DDTHH:MM:SSZ (e.g. '2019-02-01T13:00:42Z')
+Dates should be submitted as an ISO-format datetime string in the UTC timezone (json has no date type). Technically, any format handled by the dateutil.parser.parse() function will work, but recommended is the typical serialization style from Apple plists of YYYY-MM-DDTHH:MM:SSZ (e.g. '2019-02-01T13:00:42Z'). Keep in mind that python datetimes are näive unless you localize them!
 
 ### Statuses in Managed Items
 The statuses available must be chosen from the following list:
@@ -197,3 +202,5 @@ import sal.utils
 results = do_your_work()
 sal.utils.add_checkin_results(results, checkin_module_name='salt')
 ```
+
+If your checkin module has any additional dependencies, you will need to distribute those to the device as well, by whichever means makes sense. For example, many configuration management tools use yaml, which has no python stdlib module. So the Puppet checkin_module must include a yaml processing module for its own use.
