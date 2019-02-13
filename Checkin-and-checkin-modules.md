@@ -170,7 +170,6 @@ The 'managed_items' section is a dictionary, where each item should have a uniqu
 | --- | ---------- | ----------- | ------- | -------- |
 | date_managed | str | Time item was managed (see below) | `datetime.datetime.now()` | Yes |
 | status | str | The status of the item; must be one of the accepted statuses (see below) | 'UNKNOWN' | Yes |
-| retention | bool | Whether to delete and recreate during every checkin, or keep up to your retention period. | False | Yes |
 | data | dict | Any other data you want to include. | None | Yes |
 
 ### Dates in Managed Items
