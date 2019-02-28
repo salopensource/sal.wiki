@@ -21,6 +21,48 @@ The checkin process roughly follows this workflow:
 
 
 ## Checkin format
+The checkin format is a dictionary using management source names for keys.
+
+Each management source is identified by this name on the server. The value for each management source is another dict. Within that dict, there are three standard items that will be processed:
+- `facts`: Processed into Facts, for use in searches and plugins, and for viewing on the machine detail page.
+- `messages`: Processed into the model of the same name, messages are for display on the machine detail page's "Warnings" and "Errors" modals, and for use in plugins and reports. A message is anything that a management source may need to relay to the Sal server (warnings, errors, debug info, etc).
+- `managed_items`: Some type of item that is managed by that system (Munki ManagedInstalls, Salt states, etc). These are displayed primarily as a table on the machine detail page.
+
+Additionally, management source submission data can have additional processors. For example, the Machine management source submission includes things like serial number, or free disk space, which get set on the Machine object directly by the processor function. See the source for details on how this works if you think you need it. At this time, these functions must be included in the Sal code rather than as pluggable modules.
+
+The `plugin_results` key actually has a list as its value, and deviates from the other items in the checkin results, but is handled as a special case by the checkin code.
+
+Thus, the basic format is like this (`...` indicates potentially more items):
+```
+{
+	'[ManagementSourceName]': {
+		'facts': {
+			'fact name': 'fact data',
+			...
+		},
+		'messages': [
+			{
+                            'text': 'The text of the message',
+			    'message_type': 'The type of the message (See docs about types)'
+                        },
+			...
+		],
+		'managed_items': {
+			'[item name]': {
+				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
+				'status': 'str',  # See status choices
+				'data': {
+					'key': 'value',  # Arbitrary key value pairs of additional information.
+					...
+				}
+			...
+		}
+	},
+        ...
+}
+```
+
+### Example submission
 ```
 {
 	'Machine': {
@@ -55,7 +97,7 @@ The checkin process roughly follows this workflow:
 		'messages': [
 			{
 				"message": 'str',
-				"message_type": 'str',  # (Something like "error", "warning"
+				"message_type": 'str',  # (See docs on types)
 			...
 		],
 		'update_history': [  # Records to add to the Update Histories: pending, results of installs/removals, Apple or 3rd party
@@ -113,23 +155,7 @@ The checkin process roughly follows this workflow:
 			}
 		}
 		...
-	],
-	'[ManagementSourceName]': {
-		'facts': {
-			'fact name': 'fact data',
-			...
-		}
-		'managed_items': {
-			'[item name]': {
-				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
-				'status': 'str',  # See status choices
-				'data': {
-					'key': 'value',  # Arbitrary key value pairs of additional information.
-					...
-				}
-			...
-		}
-	}
+	]
 }
 ```
 
@@ -157,9 +183,11 @@ All other keys present in the submission will be considered as a source of some 
 
 The `ManagementSource` name is determined from the key.
 
-Facts should be submitted as a dictionary of key/value pairs corresponding to fact name, fact value.
+### Facts
+Facts (submission key `facts`) should be submitted as a dictionary of key/value pairs corresponding to fact name, fact value.
 
-Managed items mean different things on different systems. Each checkin module can interpret these things as they see fit as long as the submission follows the structure described here.
+### Managed Items
+Managed items (submission key `managed_items`) mean different things on different systems. Each checkin module can interpret these things as they see fit as long as the submission follows the structure described here.
 
 The 'managed_items' section is a dictionary, where each item should have a unique name, given as the key. The value of each item is another dict.
 
@@ -173,7 +201,7 @@ The 'managed_items' section is a dictionary, where each item should have a uniqu
 Dates should be submitted as an ISO-format datetime string in the UTC timezone (json has no date type). Technically, any format handled by the dateutil.parser.parse() function will work, but recommended is the typical serialization style from Apple plists of YYYY-MM-DDTHH:MM:SSZ (e.g. '2019-02-01T13:00:42Z'). Keep in mind that python datetimes are näive unless you localize them!
 
 ### Statuses in Managed Items
-The statuses available must be chosen from the following list:
+The status must be chosen from the following list:
 
 | Value | Comment |
 | ----- | ------- |
@@ -182,6 +210,24 @@ The statuses available must be chosen from the following list:
 | PENDING | The item is pending some other status. |
 | ERROR | The item failed in some way. |
 | UNKNOWN | Item has an unknown status. |
+
+### Messages
+Messages (submission key is `messages`) should be a list of dicts, each dict having the following items.
+
+| Key | Value type | Description | Default | Optional |
+| --- | ---------- | ----------- | ------- | -------- |
+| text | str | Message text | N/A | No |
+| message_type | str | The type of the message; must be one of the accepted statuses (see below) | 'OTHER' | Yes |
+
+### Message types for Messages
+The message type must be chosen from the following list:
+
+| Value | Comment |
+| ----- | ------- |
+| WARNING | A non-critical message. |
+| DEBUG | Information interesting for debugging purposes. May be silenced or removed from some results. |
+| ERROR | The item failed in some way. |
+| OTHER | Message is some other kind of message. |
 
 ## Developing a Checkin module
 To create a custom checkin module for your needs, you must create an executable and put it into the client's Sal scripts checkin_module subdirectory (on Mac: `/usr/local/sal/checkin_modules/`). All executable modules in this directory will be executed during the checkin script's execution.
