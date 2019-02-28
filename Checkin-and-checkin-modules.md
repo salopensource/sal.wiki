@@ -23,7 +23,7 @@ The checkin process roughly follows this workflow:
 ## Checkin format
 ```
 {
-	'machine': {
+	'Machine': {
 		'facts': {
 			'checkin_module_version': str
 		},
@@ -42,14 +42,14 @@ The checkin process roughly follows this workflow:
 		'memory': 'str',
 		'memory_kb': int
 	},
-	'sal': {
+	'Sal': {
 		'facts': {
 			'checkin_module_version': str
 		},
 		'key': 'str',
 		'sal_version': 'str',
 	},
-	'munki': {
+	'Munki': {
 		'munki_version': 'str',
 		'manifest': 'str',
 		'messages': [
@@ -78,7 +78,6 @@ The checkin process roughly follows this workflow:
 			'[item name]': {
 				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
 				'status': 'str',  # See status choices
-				'retention': bool,  # Whether to retain up to your retention period, or delete on checkin if absent.
 				'data': {
 					'key': 'value',  # Arbitrary key value pairs of additional information.
 					'type': 'str'  # Munki ManagedItems must include the type of item: ManagedInstall, ManagedUninstall, OptionalInstall, etc.
@@ -87,7 +86,7 @@ The checkin process roughly follows this workflow:
 			...
 		}
 	},
-	'apple software update': {
+	'Apple Software Update': {
 		'facts': {
 			'checkin_module_version': 'str',
 			'catalog': 'str',
@@ -97,7 +96,6 @@ The checkin process roughly follows this workflow:
 			'[item name]': {
 				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
 				'status': 'str',  # See status choices
-				'retention': bool,  # Whether to retain up to your retention period, or delete on checkin if absent.
 				'data': {
 					'key': 'value',  # Arbitrary key value pairs of additional information.
 					...
@@ -125,7 +123,6 @@ The checkin process roughly follows this workflow:
 			'[item name]': {
 				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
 				'status': 'str',  # See status choices
-				'retention': bool,  # Whether to retain up to your retention period, or delete on checkin if absent.
 				'data': {
 					'key': 'value',  # Arbitrary key value pairs of additional information.
 					...
@@ -194,12 +191,12 @@ The module should _add_ its results to the checkin script's results file. On Mac
 ```
 import sys
 
-sys.path.append('/usr/local/sal')
+sys.path.insert(0, '/usr/local/sal')
 import sal.utils
 
 # Do whatever you need to do here to output your results into the Sal submission format.
 results = do_your_work()
-sal.utils.add_checkin_results(results, checkin_module_name='salt')
+sal.utils.add_checkin_results('<MANAGEMENT SOURCE NAME>', results)
 ```
 
 If your checkin module has any additional dependencies, you will need to distribute those to the device as well, by whichever means makes sense. For example, many configuration management tools use yaml, which has no python stdlib module. So the Puppet checkin_module must include a yaml processing module for its own use.
