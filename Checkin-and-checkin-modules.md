@@ -28,7 +28,7 @@ Each management source is identified by this name on the server. The value for e
 - `messages`: Processed into the model of the same name, messages are for display on the machine detail page's "Warnings" and "Errors" modals, and for use in plugins and reports. A message is anything that a management source may need to relay to the Sal server (warnings, errors, debug info, etc).
 - `managed_items`: Some type of item that is managed by that system (Munki ManagedInstalls, Salt states, etc). These are displayed primarily as a table on the machine detail page.
 
-Additionally, management source submission data can have additional processors. For example, the Machine management source submission includes things like serial number, or free disk space, which get set on the Machine object directly by the processor function. See the source for details on how this works if you think you need it. At this time, these functions must be included in the Sal code rather than as pluggable modules.
+Additionally, management source submission data can have additional processors. For example, the Machine management source submission includes things like serial number, or free disk space, which get set on the Machine object directly by the processor function (using the `extra_data` key / dict in the submission). See the source for details on how this works if you think you need it. At this time, these functions must be included in the Sal code rather than as pluggable modules.
 
 The `plugin_results` key actually has a list as its value, and deviates from the other items in the checkin results, but is handled as a special case by the checkin code.
 
@@ -56,7 +56,9 @@ Thus, the basic format is like this (`...` indicates potentially more items):
 					...
 				}
 			...
-		}
+		},
+                'extra_data': {  # whatever data the source needs AND is processed by the server
+                },
 	},
         ...
 }
@@ -69,46 +71,41 @@ Thus, the basic format is like this (`...` indicates potentially more items):
 		'facts': {
 			'checkin_module_version': str
 		},
-		'serial': 'str',
-		'hostname': 'str',
-		'console_user': 'str',
-		'os_family': 'str',
-		'operating_system': 'str',
-		'hd_space': int,
-		'hd_total': int,
-		'hd_percent': float,
-		'machine_model': 'str',
-		'machine_model_friendly': 'str',
-		'cpu_type': 'str',
-		'cpu_speed': 'str',
-		'memory': 'str',
-		'memory_kb': int
+                'extra_data': {
+			'serial': 'str',
+			'hostname': 'str',
+			'console_user': 'str',
+			'os_family': 'str',
+			'operating_system': 'str',
+			'hd_space': int,
+			'hd_total': int,
+			'hd_percent': float,
+			'machine_model': 'str',
+			'machine_model_friendly': 'str',
+			'cpu_type': 'str',
+			'cpu_speed': 'str',
+			'memory': 'str',
+			'memory_kb': int
+		}
 	},
 	'Sal': {
 		'facts': {
 			'checkin_module_version': str
 		},
-		'key': 'str',
-		'sal_version': 'str',
+		'extra_data': {
+			'key': 'str',
+			'sal_version': 'str'
+		}
 	},
 	'Munki': {
-		'munki_version': 'str',
-		'manifest': 'str',
+		'extra_data': {
+			'munki_version': 'str',
+			'manifest': 'str',
+		},
 		'messages': [
 			{
 				"message": 'str',
 				"message_type": 'str',  # (See docs on types)
-			...
-		],
-		'update_history': [  # Records to add to the Update Histories: pending, results of installs/removals, Apple or 3rd party
-			{
-				'update_type': 'str',  # (One of 'third_party', 'apple'),
-				'name': 'str',
-				'version': 'str',
-				'date': '2019-02-01T13:00:00Z',  # UTC date time as str
-				'status': 'str',  # One of ('pending', 'error', 'install', 'removal')
-				'extra': 'str'
-			},
 			...
 		],
 		'facts': {  # Munki conditions, machine info
