@@ -26,7 +26,7 @@ The checkin format is a dictionary using management source names for keys.
 Each management source is identified by this name on the server. The value for each management source is another dict. Within that dict, there are three standard items that will be processed:
 - `facts`: Processed into Facts, for use in searches and plugins, and for viewing on the machine detail page.
 - `messages`: Processed into the model of the same name, messages are for display on the machine detail page's "Warnings" and "Errors" modals, and for use in plugins and reports. A message is anything that a management source may need to relay to the Sal server (warnings, errors, debug info, etc).
-- `managed_items`: Some type of item that is managed by that system (Munki ManagedInstalls, Salt states, etc). These are displayed primarily as a table on the machine detail page.
+- `managed_items`: Some type of item that is managed by that system (Munki ManagedInstalls, Salt states, etc). These are displayed primarily as a table on the machine detail page. Historical managed items will be retained up to your Sal `HISTORICAL_DAYS` setting.
 
 Additionally, management source submission data can have additional processors. For example, the Machine management source submission includes things like serial number, or free disk space, which get set on the Machine object directly by the processor function (using the `extra_data` key / dict in the submission). See the source for details on how this works if you think you need it. At this time, these functions must be included in the Sal code rather than as pluggable modules.
 
@@ -176,7 +176,7 @@ The Apple Software Update section is handled by the corresponding module, and in
 The plugin results section is where plugin scripts should append their results. These results are then added to Sal `PluginScriptSubmission` and `PluginScriptRow` models. The sal-scripts include a utility function for safely updating this list and should be used.
 
 ## Custom Management Sources
-All other keys present in the submission will be considered as a source of some kind of management, and processed into the `ManagementSource`, `ManagedItem`, `Message`, and `Fact` models.
+All other keys present in the submission will be considered as a source of some kind of management, and processed into the `ManagementSource`, `ManagedItem`, `ManagedItemHistory`, `Message`, and `Fact` models.
 
 The `ManagementSource` name is determined from the key.
 
