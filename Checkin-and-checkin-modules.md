@@ -232,14 +232,68 @@ To create a custom checkin module for your needs, you must create an executable 
 The module should _add_ its results to the checkin script's results file. On Mac, this file is `/usr/local/sal/checkin_results.plist`. On Mac, you should use the Sal scripts `utils.add_checkin_results()` function to do so, to avoid deleting data already present.
 
 ```
+#!/usr/bin/python
+
+
+import datetime
 import sys
 
 sys.path.insert(0, '/usr/local/sal')
-import sal.utils
+import utils
 
-# Do whatever you need to do here to output your results into the Sal submission format.
-results = do_your_work()
-sal.utils.add_checkin_results('<MANAGEMENT SOURCE NAME>', results)
+
+def main():
+    results = {}
+    results['facts'] = get_facter_facts()
+    results['managed_items'] = get_managed_items()
+    results['messages'] = get_messages()
+
+    utils.set_checkin_results('My Management Source', results)
+
+
+def get_facter_facts():
+    results = {}
+
+    # The facts results is just a dictionary:
+    # key = fact name
+    # value = fact value
+
+    return results
+
+
+def get_managed_items():
+    results = {}
+
+    # Each managed item should be added to the results dict by name
+    # (there's no name key in the item itself.
+    # Each item should have the following three keys:
+    # - date_managed (str UTC datetime; in py2 that's
+    #       `datetime.datetime.utcnow().isoformat() + 'Z'`) or have fun
+    #       localizing stuff from Puppet if it's not already timezone
+    #       aware.
+    # - status (one of 'ABSENT', 'PRESENT', 'ERROR', "PENDING",
+    #       'UNKNOWN') as a str
+    # - data: A dict of whatever other data is pertinent for this item.
+    #       See the other checkin processors to get an idea of what else
+    #       is here (hint: everything).
+
+    return results
+
+
+def get_messages()
+    results = []
+
+    # Messages should be a list of message dicts.
+
+    # Each message dict should have the following k/v pairs:
+    # - text': The text of the message.
+    # - message_type: str, one of ('WARNING', 'DEBUG', 'ERROR', 'OTHER'
+
+    return results
+
+
+if __name__ == "__main__":
+    main()
 ```
 
 If your checkin module has any additional dependencies, you will need to distribute those to the device as well, by whichever means makes sense. For example, many configuration management tools use yaml, which has no python stdlib module. So the Puppet checkin_module must include a yaml processing module for its own use.
