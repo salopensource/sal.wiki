@@ -1,6 +1,12 @@
 # Care and Feeding for Sal
 Periodically, Sal will perform maintenance tasks in the background to minimize stale or dead data. Some maintenance tasks, however, must be manually initiated. This page describes both.
 
+## Postgres Optimization
+
+Postgres' defaults for maintenance are far too conservative. For more sane settings, see https://grahamgilbert.com/blog/2018/08/29/optimizing-postgres-for-sal/
+
+TODO:  Actually document the settings here.
+
 ## Periodic Maintenance
 Sal uses supervisord to schedule ongoing maintenance tasks. You can configure a custom frequency for these tasks with the environment variable `MAINT_FREQUENCY` (default is 300 seconds).
 
