@@ -15,6 +15,7 @@ The following options are available to set for the client side scripts.
 | SkipFacts             | Array           | It is possible to not upload all the data produced by Facter. You may have facts that are duplicates of other information Sal collects, or you don't wish to upload them for security reasons. |
 | GetGrains             | Boolean          | Collect Salt grains and upload them to Sal. (defaults to `false`) |
 | GetOhai               | Boolean          | Collect Ohai attributes and upload them to Sal. (defaults to `false`) |
+| OhaiClientConfigPath  | String           | By default, Sal will use `/private/etc/chef/client.rb` when retrieving Ohai attributes. If set, this preference provides the absolute path to an Ohai configuration file. |
 | CACert                | String           | Path to your sal certificate. Curl on 10.13 requires this for self-signed certificates or uploading the report data will fail. |
 | SSLClientCertificate                | String           | Absolute path to the SSL client certificate to use with mutual TLS when connecting to the sal server in PEM format (Requires `SSLClientKey` to also be defined), in PKCS#12 format, or the name for a certificate in the system or root user keychain. (See `curl(1)` man page for further details on `--cert` for advanced format options) |
 | SSLClientKey                | String           | Full path to your sal SSL client key file for mutual TLS |
