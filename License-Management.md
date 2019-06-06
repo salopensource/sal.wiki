@@ -10,6 +10,7 @@ It's usually easiest to use the 'Inventory bundleid' field to specify the softwa
 This is stored in Munki's preferences in LicenseInfoURL:
 For Sal this includes the long key string assigned to the machine group:
 
+```bash
 % defaults read /Library/Preferences/ManagedInstalls LicenseInfoURL
 https://sal.example.com/licenses/available/yourreallyreallyreallyreallylongkey
-
+```
