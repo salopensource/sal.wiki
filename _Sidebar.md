@@ -12,6 +12,7 @@
 * [[Active Directory integration]]
 * [[API]]
 * [[Usage reporting]]
+* [[License Management]]
 * [[Maintenance]]
 * [[Search]]
 * [[Troubleshooting]]
