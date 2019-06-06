@@ -7,8 +7,7 @@ Using the Sal 'Admin Site' you should find the Licenses section where you can ad
 It's usually easiest to use the 'Inventory bundleid' field to specify the software to manage.
 
 ### Munki configuration
-This is stored in Munki's preferences in LicenseInfoURL:
-For Sal this includes the long key string assigned to the machine group:
+This is stored in Munki's preferences in LicenseInfoURL. For Sal this includes the long key string assigned to the machine group:
 
 ```bash
 % defaults read /Library/Preferences/ManagedInstalls LicenseInfoURL
