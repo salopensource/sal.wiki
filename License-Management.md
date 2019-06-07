@@ -1,4 +1,4 @@
-In order to use Sal for License management you will need a compatible client software such as Munki 0.9.2.1 or newer and you'll need to tell the client(s) where to ask for license info. 
+In order to use Sal for License management you will need a compatible client software such as Munki 0.9.1 or newer and you'll need to tell the client(s) where to ask for license info. 
 
 This will prevent any additional installations of licensed software once the licensed number has been reached. Sal uses the 'Application Inventory' submitted to it by the munki client to update the used licenses quantity.
 
