@@ -17,6 +17,7 @@ The following options are available to set for the client side scripts.
 | GetOhai               | Boolean          | Collect Ohai attributes and upload them to Sal. (defaults to `false`) |
 | OhaiClientConfigPath  | String           | By default, Sal will use `/private/etc/chef/client.rb` when retrieving Ohai attributes. If set, this preference provides the absolute path to an Ohai configuration file. |
 | CACert                | String           | Path to your sal certificate. Curl on 10.13 requires this for self-signed certificates or uploading the report data will fail. |
+| SendOfflineReport		| Boolean | By default, Sal will not send reports when it thinks the device has been offline (Munki reports errors about connecting to the Munki repo, and Munki repo is online now). If you wish these errors to be reported because you have an unstable Munki repo, set this to `False` |
 | SSLClientCertificate                | String           | Absolute path to the SSL client certificate to use with mutual TLS when connecting to the sal server in PEM format (Requires `SSLClientKey` to also be defined), in PKCS#12 format, or the name for a certificate in the system or root user keychain. (See `curl(1)` man page for further details on `--cert` for advanced format options) |
 | SSLClientKey                | String           | Full path to your sal SSL client key file for mutual TLS |
 
