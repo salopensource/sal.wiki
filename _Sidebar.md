@@ -23,6 +23,7 @@
 * [[Ubuntu 14.04]]
 * [[Ubuntu 16.04]]
 * [[RHEL 7]]
+* [[Kubernetes]]
 * Heroku?
 
 ### Writing plugins
