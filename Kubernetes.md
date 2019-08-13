@@ -2,12 +2,17 @@
 
 The following is not a definitive process of adding SAL to Kubernetes but instead an overview of the types of config you can do. 
 
-## Resources
+## Resources & Assumptions
 
+The following is based on the assumption that you have a compatible database you wish to use and a Kubernetes cluster with relevant tooling setup. 
+
+This guide is not complete and is best efforts as API compatibility changes with Version and environment. 
 
 ## Secrets
 
 The provided resource definitions reference secrets that must be added to the Kubernetes cluster before the associated pods can start.
+
+These secrets are 
 
 The resource definitions ensure that the secrets are loaded as environment variables (or mounted to the filesystem in the case of the TLS certificate and private key. If the secrets are not defined, containers will not start.
 
