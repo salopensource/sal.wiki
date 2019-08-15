@@ -34,9 +34,10 @@ Periodic maintenance consists of:
 	* Clearing SearchFieldCache objects.
 	* Rebuilding Fact caches for searching.
 * Server maintenance
+        * Sets inactive machines to be undeployed.
 	* Deleting inactive/undeployed Machine records (if you have that setting configured).
 	* Deleting outdated (based on `historical_retention`) `PluginScriptSubmission`s.
-	* Deleting outdated (based on `historical_retention`) `UpdateHistory`s and `UpdateHistoryItem`s.
+	* Deleting outdated (based on `historical_retention`) `ManagedItemHistories`s.
 	* Deleting outdated (based on `historical_retention`) `HistoricalFact`s.
 
 ## Manual Maintenance
