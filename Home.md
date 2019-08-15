@@ -1,6 +1,6 @@
 # Sal
 
-Sal is a highly customizable and extensible reporting solution for [Munki](https://github.com/munki/munki).
+Sal is a highly customizable and extensible reporting solution for managed endpoints. It was originally developed for reporting on macOS [Munki](https://github.com/munki/munki) clients, but now also supports ChromeOS, Linux, and potentially many others.
 
 ## Features
 
@@ -8,7 +8,7 @@ Sal is a highly customizable and extensible reporting solution for [Munki](https
 * Responsive design - looks great on screens large and small.
 * Access restrictions per Business Unit.
 * Advanced search capabilites.
-* Can make use of both [Facter](https://puppetlabs.com/facter) and other data sources to provide deep insight into your fleet.
+* Can make use of any data source available on your endpoints, for example Puppet [Facter](https://puppetlabs.com/facter) or Salt grains.
 * CSV export from any plugin.
 * Full API for integration with other tools.
 * Tested and used at scale (10,000+ machines).
