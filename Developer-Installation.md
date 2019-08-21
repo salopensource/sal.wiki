@@ -6,10 +6,12 @@ These instructions were written to document one collaborator's setup prior to de
 ## Prerequisites
 First, satisfy a couple of requirements:
 
+1. Install Python 3.7+ (homebrew, python.org, etc)
+
 1. If you don't have pip install it with:
 
 	```bash
-	sudo easy_install pip
+	sudo easy_install pip3
 	```
 
 1. If you don't already have virtualenv:
@@ -17,13 +19,14 @@ First, satisfy a couple of requirements:
 	* As of 10.11 or later SIP protects the `/Library/Python/2.7/site-packages` directory so you must install with the `--user` flag which will install the package to `$HOME/Library/Python/2.7/bin` by default. Install with:
 
 		```bash
-		pip install --user virtualenv
+		pip3 install --user virtualenv
 		```
 
 	* You will also want to add the above to your shell `PATH`. Changes might be required if you are not using the bourne again shell (bash) shell.
 
 		```bash
 		echo export PATH="\$PATH:\$HOME/Library/Python/2.7/bin" | tee -a $HOME/.bash_profile
+		echo export PATH="\$PATH:\$HOME/Library/Python/3.7/bin" | tee -a $HOME/.bash_profile
 		```
 
 1. (Kind of optional) Grab the latest PostgreSQL installer for your platform from [http://www.postgresql.org/download](http://www.postgresql.org/download). Development can use the sqlite3 default database, but the python packages won't install without postgresql available.
@@ -39,10 +42,10 @@ First, satisfy a couple of requirements:
 
 1. Set up a virtual environment for Sal.
 	1. `cd <sal repository folder>`
-	2. `virtualenv sal_env`
+	2. `virtualenv -p python3.7 sal_env`
 1. Activate the virtual environment: `source sal_env/bin/activate`  (For Bash shell)
 1. Install python package dependencies.
-	1. `pip install -r requirements.txt`
+	1. `pip3 install -r requirements.txt`
 	* If the the cryptography package fails because it was already installed on your system. Editing `<projectdir>/setup/requirements.txt` to remove the version number supplied with the cryptography package and re-running the pip install command.
 	* Even though development will just use the sqlite database, the psycopg2 package needs PostgreSQL installed. After installation it was not the path, so a `PATH=$PATH:/Library/PostgreSQL/` added the install directory with `pg_config` to the path and allowed pip to finish installing the dependencies.
 
