@@ -17,6 +17,7 @@ The following options are available to set for the client side scripts.
 | SendOfflineReport		| Boolean | By default, Sal will not send reports when it thinks the device has been offline (Munki reports errors about connecting to the Munki repo, and Munki repo is online now). If you wish these errors to be reported because you have an unstable Munki repo, set this to `False` |
 | SSLClientCertificate                | String           | Absolute path to the SSL client certificate to use with mutual TLS when connecting to the sal server in PEM format (Requires `SSLClientKey` to also be defined), in PKCS#12 format, or the name for a certificate in the system or root user keychain. (See `curl(1)` man page for further details on `--cert` for advanced format options) |
 | SSLClientKey                | String           | Full path to your sal SSL client key file for mutual TLS |
+| MessageBlacklistPatterns | Array of Strings | Regular expressions which will be used to remove messages from a pending submission |
 
 ## External Scripts
 
