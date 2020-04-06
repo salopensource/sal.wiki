@@ -51,7 +51,7 @@ Go ahead and make a Business Unit and a Machine Group underneath it. You'll see 
 
 ### Client setup
 
-At a minimum, you need to install the latest version of the [Sal Scripts](https://github.com/salopensource/sal-scripts/releases).
+At a minimum, you need to install the latest version of the [Sal Scripts](https://github.com/salopensource/sal-scripts/releases). **NOTE**: If you are using version 4.x.x of Sal server, you need to use at least version 3.x.x of the Sal scripts in order for your client to properly send data to the server.
 
 Additional checkin modules may be added to include data from your configuration management tool or other data source. Check out the [salopensource organization](https://github.com/salopensource) for some of these.
 
