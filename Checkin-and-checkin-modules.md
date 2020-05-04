@@ -43,13 +43,14 @@ Thus, the basic format is like this (`...` indicates potentially more items):
 		'messages': [
 			{
                             'text': 'The text of the message',
-			    'message_type': 'The type of the message (See docs about types)'
+			    'message_type': 'The type of the message (See docs about types)',
+                            'date': '2019-02-01T13:00:00Z',  # TZ-aware datetime as ISO 8601 str
                         },
 			...
 		],
 		'managed_items': {
 			'[item name]': {
-				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
+				'date_managed': '2019-02-01T13:00:00Z',  # TZ-aware datetime as ISO 8610 str
 				'status': 'str',  # See status choices
 				'data': {
 					'key': 'value',  # Arbitrary key value pairs of additional information.
@@ -115,7 +116,7 @@ Thus, the basic format is like this (`...` indicates potentially more items):
 		}
 		'managed_items': {  # ManagedInstalls, ManagedUninstalls
 			'[item name]': {
-				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
+				'date_managed': '2019-02-01T13:00:00Z',  # TZ-aware datetime as ISO 8601 str
 				'status': 'str',  # See status choices
 				'data': {
 					'key': 'value',  # Arbitrary key value pairs of additional information.
@@ -129,11 +130,11 @@ Thus, the basic format is like this (`...` indicates potentially more items):
 		'facts': {
 			'checkin_module_version': 'str',
 			'catalog': 'str',
-			'last_check': '2019-02-01T13:00:00Z',  # UTC datetime as str
+			'last_check': '2019-02-01T13:00:00Z',  # TZ-aware datetime as ISO 8601 str
 		},
 		'managed_items': {  # Apple SUS updates that have been installed
 			'[item name]': {
-				'date_managed': '2019-02-01T13:00:00Z',  # UTC datetime as str
+				'date_managed': '2019-02-01T13:00:00Z',  # TZ-aware datetime as ISO 8601 str
 				'status': 'str',  # See status choices
 				'data': {
 					'key': 'value',  # Arbitrary key value pairs of additional information.
@@ -195,7 +196,7 @@ The 'managed_items' section is a dictionary, where each item should have a uniqu
 | data | dict | Any other data you want to include. | None | Yes |
 
 ### Dates in Managed Items
-Dates should be submitted as an ISO-format datetime string in the UTC timezone (json has no date type). Technically, any format handled by the dateutil.parser.parse() function will work, but recommended is the typical serialization style from Apple plists of YYYY-MM-DDTHH:MM:SSZ (e.g. '2019-02-01T13:00:42Z'). Keep in mind that python datetimes are näive unless you localize them!
+Dates should be submitted as an ISO 8610 format datetime string, including the timezone offset (json has no date type). Technically, any format handled by the dateutil.parser.parse() function will work, but recommended is the typical serialization style from Apple plists of YYYY-MM-DDTHH:MM:SSZ (e.g. '2019-02-01T13:00:42Z'). Keep in mind that python datetimes are näive unless you localize them! Many logs and things you might want to report on use the system's local time and don't bother to include the TZ.
 
 ### Statuses in Managed Items
 The status must be chosen from the following list:
@@ -215,6 +216,7 @@ Messages (submission key is `messages`) should be a list of dicts, each dict hav
 | --- | ---------- | ----------- | ------- | -------- |
 | text | str | Message text | N/A | No |
 | message_type | str | The type of the message; must be one of the accepted statuses (see below) | 'OTHER' | Yes |
+| date | str | ISO 8601 datetime with TZ-offset | Server's time at checkin | Yes |
 
 ### Message types for Messages
 The message type must be chosen from the following list:
