@@ -22,3 +22,7 @@ The following options are available to set for the client side scripts.
 ## External Scripts
 
 If you have a large fleet, you may wish to distribute the Sal's external scripts (the ones downloaded from the server during the preflight phase) via another mechanism (Munki is a good option!). You can build a package containing these scripts using the [sal-pkg-generator script](https://github.com/salopensource/sal-pkg-generator). You should run this on a machine that is already configured as a Sal client, as the script will use that machine's preferences to communicate with the server.
+
+## Troubleshooting
+
+If you need to troubleshoot any issues with Sal Scripts checking in from mac's, you can run `/usr/local/sal/bin/sal-submit --debug --vebose` in order to get the debug information.
