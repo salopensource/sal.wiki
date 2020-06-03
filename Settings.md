@@ -73,7 +73,7 @@ SEARCH_FACTS = ['company_info=>email']
 As of Sal 3.2.8, you can add a list of Munki conditions to include in the basic search (the input box on every page). This is an exact match for the Condition name.
 
 ```python
-SEARCH_CONDTIONS = ['machine_type']
+SEARCH_CONDITIONS = ['machine_type']
 ```
 
 ## IGNORE_FACTS
