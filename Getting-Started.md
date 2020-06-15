@@ -1,6 +1,6 @@
 # Getting Started with Sal
 
-The simplest way to get started with a demonstration setup is to use Docker and [Docker for Mac](https://docs.docker.com/docker-for-mac/). You only need to follow the [first part of the getting started guide](https://docs.docker.com/mac/step_one/) to get to a point where you can use Sal. __Note:__ For a production setup, it is recommended that you do not use macOS as your host OS. The following should be used for demonstration purposes only.
+The simplest way to get started with a demonstration setup is to use Docker and [Docker for Mac](https://docs.docker.com/docker-for-mac/). You only need to follow the [first part of the getting started guide](https://docs.docker.com/mac/step_one/) to get to a point where you can use Sal. __Note:__ For a production setup, it is recommended that you do not use macOS as your host OS or run Postgres in Docker. The following should be used for demonstration purposes only. The maintainers suggest whatever Linux you are happiest with for the host OS and running an external database, either hosted such as RDS or run on your own infrastructure.  
 
 ## Starting Sal
 
