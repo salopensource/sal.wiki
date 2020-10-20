@@ -1,4 +1,4 @@
-**This page describes functionality in an upcoming release of Sal (v4)**
+**This page describes functionality in Sal v4 and above**
 
 # Client Checkin and Checkin Modules
 Machines check in to Sal by posting JSON to the checkin endpoint. The format of this data structure is described below.
