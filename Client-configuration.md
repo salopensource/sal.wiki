@@ -25,4 +25,4 @@ If you have a large fleet, you may wish to distribute the Sal's external scripts
 
 ## Troubleshooting
 
-If you need to troubleshoot any issues with Sal Scripts checking in from mac's, you can run `/usr/local/sal/bin/sal-submit --debug --vebose` in order to get the debug information.
+If you need to troubleshoot any issues with Sal Scripts checking in from mac's, you can run `/usr/local/sal/bin/sal-submit --debug --verbose` in order to get the debug information.
