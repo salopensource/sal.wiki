@@ -1,6 +1,6 @@
 # Kubernetes Installation instructions
 
-The following is not a definitive process of adding SAL to Kubernetes but instead an overview of the types of config you can do. 
+The following is not a definitive process of adding Sal to Kubernetes but instead an overview of the types of config you can do. 
 
 ## Resources & Assumptions
 
