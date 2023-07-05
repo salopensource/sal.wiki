@@ -173,6 +173,9 @@ DEPLOYED_ON_CHECKIN = False
 # Database Settings
 Some settings use rows in the Sal database's `SalSettings` table to store their values. To easily access and edit these settings, login to Sal using an account with Global Admin privileges, and then click on the "person" menu in the upper righthand corner of the interface. Select the "Admin Site" menu item. Locate the "Server" section, and click on the "Sal settings" item to see the preconfigured settings. From here you can edit settings.
 
+## Restart after settings changes
+Some settings are queried from the Sal database for every page view, but in places like the application inventory, where performance benefits from optimizations, the settings are queried _once_ at module import. Therefore, to be on the safe side, after editing a setting below, restart Sal.
+
 ## Automatic setting management
 Please note: Certain settings are expected to exist and have default values. These settings, if deleted, will be re-added with default values. However, if the settings are set to different values than the defaults, they will of course be left alone.
 
