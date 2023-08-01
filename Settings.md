@@ -210,3 +210,7 @@ Leave this setting unset to use the console username. The primary use-case for t
 ## normalize_chromeos_versions
 
 Introduced in 3.9.10. Will remove the device specific part of Chrome OS' version string. E.g `70.0.3538.7` becomes `70.0.3538`.
+
+## show_inventory_install_counts
+
+Getting the install count of an application for the inventory list view is costly, so it's possible to disable that column and simplify the database query by setting `show_inventory_install_counts` to `false`.
