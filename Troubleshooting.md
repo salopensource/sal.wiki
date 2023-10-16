@@ -14,7 +14,7 @@ DEBUG = True
 
 This will cause any application error to throw up a detailled error (which will be returned by the preflight and postflight scripts if the error is on the client end). If you don't understand the error, post the full error to the [Google Group](http://groups.google.com/group/sal-discuss).
 
-**NOTE:** Enabling `DEBUG = True` also **disables** Nginx and instead uses the default Django Web Server. 
+**NOTE:** Enabling `DEBUG = True` also [**disables Nginx**](https://github.com/salopensource/sal/blob/e4def731fa3d00295a1b234fe06070446a740cd6/docker/run.sh#L49-L52) and instead uses the default Django Web Server. 
 
 ## Update Sal
 
