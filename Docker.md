@@ -77,7 +77,7 @@ You should select the latest version number to install, located on the Docker Hu
 
 ### Other options and plugins
 
-For other options that can be set via environment variables, and for how to use advanced options such as plugins, see the [repo on the Docker Hub](https://registry.hub.docker.com/u/macadmins/sal/).
+For other options that can be set via environment variables, and for how to use advanced options such as plugins, see the [repo on the Docker Hub](https://registry.hub.docker.com/r/macadmins/sal/).
 
 ### Development / Testing Images / More Docker Background
 
