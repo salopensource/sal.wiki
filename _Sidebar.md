@@ -17,6 +17,7 @@
 * [[Search]]
 * [[Troubleshooting]]
 * [[SAML]]
+* [[IAM Authentication for AWS RDS Postgres]]
 
 ### Installation
 * [[Docker]]
