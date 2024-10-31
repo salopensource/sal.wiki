@@ -23,6 +23,8 @@ As always, it is advisable to test the following in a development environment be
 ```sql
 CREATE USER salawsiam;
 GRANT rds_iam TO salawsiam;
+ALTER USER salawsiam CREATEROLE;
+ALTER USER salawsiam CREATEDB;
 GRANT ALL PRIVILEGES ON DATABASE sal to salawsiam;
 GRANT rds_superuser to salawsiam;
 ```
